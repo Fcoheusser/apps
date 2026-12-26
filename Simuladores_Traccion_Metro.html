@@ -1195,6 +1195,10 @@ Para agregar un nuevo módulo:
 #mc_plano .cbor{font-size:11px;fill:var(--text-secondary)}
 #mc_plano .cnota{font-size:11px;fill:var(--text-secondary)}
 #mc_plano .w.live{stroke:#EF9F27;stroke-width:2.4;stroke-dasharray:7 5;animation:flow 1s linear infinite}
+#ms_plano .ccab{font-size:14px;fill:var(--text-primary);font-weight:600}
+#ms_plano .cvia{font-size:12px;fill:var(--text-secondary)}
+#ms_plano .cbor,#ms_plano .cnota{font-size:11px;fill:var(--text-secondary)}
+#ms_plano .w.live{stroke:#EF9F27;stroke-width:2.4;stroke-dasharray:7 5;animation:flow 1s linear infinite}
 #t_plano .via{font-size:12px;fill:var(--text-secondary)}
 #t_plano .soc{font-size:11px;fill:#2BA6A6}
 #t_plano .dst{font-size:11px;fill:var(--text-secondary)}
@@ -2194,7 +2198,7 @@ Para agregar un nuevo módulo:
 <button class="btn v2-back" onclick="irMenu()">&#8592; Menú</button>
 <div class="v2-tit">
 <h1>Mando <span>CE · CEFS</span> · Bucle de ruptores S1 · Tobalaba</h1>
-<p class="sub">Túnel y Estación · Armario TT · Armario FF (VXMAT) · Local Técnico Estación Tobalaba, armario MC</p>
+<p class="sub">Hoja 11 · CE CEFS S1 L4 · Túnel y Estación · Armario TT · Armario FF (VXMAT) · Local Técnico Estación Tobalaba, armario MC</p>
 </div>
 <div class="ctrl v2-tools">
 <button class="btn v2-ir" type="button" onclick="irModulo('mod-l4za')">📘 Cómo funciona · Zona A →</button>
@@ -2211,6 +2215,8 @@ Para agregar un nuevo módulo:
 <p><b>Los controles (TK, suben):</b> los contactos auxiliares de los relés del armario MC llegan por la bornera P43 a las entradas del MUX1 en la Tarjeta 1 · Módulo 1 del VXMAT, y de ahí a la red RMS hacia el PCC. Cada relé informa con <b>dos</b> señales, abierto y cerrado, no con una sola.</p>
 <p><b>Los comandos (TC, bajan):</b> el PCC manda por la Tarjeta 1 · Módulo 4 (Módulo Interf. TT). Cada salida excita una bobina de +24 V cuyo contacto sale por la bornera P41 al armario MC.</p>
 <p><b>Lo importante del CEFS:</b> el comando es un <b>pulso</b>, no una orden sostenida. Con <b>TC.CEFS.C.S4</b> el contacto queda <b>enclavado</b> y deja pasar el 0V; con <b>TC.CEFS.A.S3</b> se desenclava el K1A y se corta el paso. El relé se mantiene solo hasta que llega el pulso contrario.</p>
+<p><b>La prueba del corte (PCE):</b> la <b>A</b> es de abrir y la <b>C</b> de cerrar el bucle. Con <b>TC.PCE.A.S1</b> el PCC energiza el R.PCE S1, que abre D3·D2 y C3·C2: el bucle queda abierto igual que si se operara un ruptor. Con <b>TC.PCE.C.S2</b> el R.PCE S1 cae y el bucle se cierra.</p>
+<p><b>El puente Z10–D14:</b> la bobina del R.CEFS1 sale por el <b>Z10</b> y vuelve a entrar por el <b>D14</b> con un puente hecho por fuera de la tarjeta. El otro extremo de la bobina va al +48V.</p>
 <p><b>Ojo con el 0V:</b> no nace en la P41. El 0V viene aparte, del borne <b>D16</b> del armario MC. Por la P41 solo pasa el contacto que abre o cierra ese camino.</p>
 </div>
 </div>
@@ -2225,28 +2231,44 @@ Para agregar un nuevo módulo:
 <text x="340" y="84" text-anchor="middle" class="ccab">Túnel y Estación</text>
 <text x="340" y="102" text-anchor="middle" class="cvia">Bucle de ruptores S1</text>
 
-<g id="mc_gA1"><path class="w" d="M 640 140 H 540"/></g>
-<g id="mc_REa1" class="sym f-rce"><circle cx="540" cy="140" r="2.5"/><circle cx="480" cy="140" r="2.5"/><line class="bc" x1="537" y1="140" x2="483" y2="140"/><line class="bo" x1="537" y1="140" x2="486" y2="126"/></g>
-<g id="mc_gA2"><path class="w" d="M 480 140 H 410"/></g>
-<g id="mc_REa2" class="sym f-rce"><circle cx="410" cy="140" r="2.5"/><circle cx="350" cy="140" r="2.5"/><line class="bc" x1="407" y1="140" x2="353" y2="140"/><line class="bo" x1="407" y1="140" x2="356" y2="126"/></g>
-<g id="mc_gA3"><path class="w" d="M 350 140 H 280"/></g>
-<g id="mc_REa3" class="sym f-rce"><circle cx="280" cy="140" r="2.5"/><circle cx="220" cy="140" r="2.5"/><line class="bc" x1="277" y1="140" x2="223" y2="140"/><line class="bo" x1="277" y1="140" x2="226" y2="126"/></g>
-<g id="mc_gA4"><path class="w" d="M 220 140 H 90 V 280 H 640"/></g>
-
-<g id="mc_gB1"><path class="w" d="M 640 220 H 540"/></g>
-<g id="mc_REb1" class="sym f-rce"><circle cx="540" cy="220" r="2.5"/><circle cx="480" cy="220" r="2.5"/><line class="bc" x1="537" y1="220" x2="483" y2="220"/><line class="bo" x1="537" y1="220" x2="486" y2="206"/></g>
-<g id="mc_gB2"><path class="w" d="M 480 220 H 410"/></g>
-<g id="mc_REb2" class="sym f-rce"><circle cx="410" cy="220" r="2.5"/><circle cx="350" cy="220" r="2.5"/><line class="bc" x1="407" y1="220" x2="353" y2="220"/><line class="bo" x1="407" y1="220" x2="356" y2="206"/></g>
-<g id="mc_gB3"><path class="w" d="M 350 220 H 280"/></g>
-<g id="mc_REb3" class="sym f-rce"><circle cx="280" cy="220" r="2.5"/><circle cx="220" cy="220" r="2.5"/><line class="bc" x1="277" y1="220" x2="223" y2="220"/><line class="bo" x1="277" y1="220" x2="226" y2="206"/></g>
-<g id="mc_gB4"><path class="w" d="M 220 220 H 130 V 340 H 640"/></g>
-
-<path class="leader" style="stroke:#E24B4A" d="M 510 150 V 210"/>
-<path class="leader" style="stroke:#E24B4A" d="M 380 150 V 210"/>
-<path class="leader" style="stroke:#E24B4A" d="M 250 150 V 210"/>
-<text x="510" y="186" text-anchor="middle" class="cbor">RE</text>
-<text x="380" y="186" text-anchor="middle" class="cbor">RE</text>
-<text x="250" y="186" text-anchor="middle" class="cbor">RE</text>
+<g id="mc_gA1"><path class="w" d="M 640 140 H 560"/></g>
+<g id="mc_REa1" class="sym f-rce"><circle cx="560" cy="140" r="2.5"/><circle cx="510" cy="140" r="2.5"/><line class="bc" x1="557" y1="140" x2="513" y2="140"/><line class="bo" x1="557" y1="140" x2="516" y2="126"/></g>
+<g id="mc_gA2"><path class="w" d="M 510 140 H 450"/></g>
+<g id="mc_REa2" class="sym f-rce"><circle cx="450" cy="140" r="2.5"/><circle cx="400" cy="140" r="2.5"/><line class="bc" x1="447" y1="140" x2="403" y2="140"/><line class="bo" x1="447" y1="140" x2="406" y2="126"/></g>
+<g id="mc_gA3"><path class="w" d="M 400 140 H 340"/></g>
+<g id="mc_REa3" class="sym f-rce"><circle cx="340" cy="140" r="2.5"/><circle cx="290" cy="140" r="2.5"/><line class="bc" x1="337" y1="140" x2="293" y2="140"/><line class="bo" x1="337" y1="140" x2="296" y2="126"/></g>
+<g id="mc_gA4"><path class="w" d="M 290 140 H 230"/></g>
+<g id="mc_REa4" class="sym f-rce"><circle cx="230" cy="140" r="2.5"/><circle cx="180" cy="140" r="2.5"/><line class="bc" x1="227" y1="140" x2="183" y2="140"/><line class="bo" x1="227" y1="140" x2="186" y2="126"/></g>
+<g id="mc_gB1"><path class="w" d="M 640 220 H 560"/></g>
+<g id="mc_REb1" class="sym f-rce"><circle cx="560" cy="220" r="2.5"/><circle cx="510" cy="220" r="2.5"/><line class="bc" x1="557" y1="220" x2="513" y2="220"/><line class="bo" x1="557" y1="220" x2="516" y2="206"/></g>
+<g id="mc_gB2"><path class="w" d="M 510 220 H 450"/></g>
+<g id="mc_REb2" class="sym f-rce"><circle cx="450" cy="220" r="2.5"/><circle cx="400" cy="220" r="2.5"/><line class="bc" x1="447" y1="220" x2="403" y2="220"/><line class="bo" x1="447" y1="220" x2="406" y2="206"/></g>
+<g id="mc_gB3"><path class="w" d="M 400 220 H 340"/></g>
+<g id="mc_REb3" class="sym f-rce"><circle cx="340" cy="220" r="2.5"/><circle cx="290" cy="220" r="2.5"/><line class="bc" x1="337" y1="220" x2="293" y2="220"/><line class="bo" x1="337" y1="220" x2="296" y2="206"/></g>
+<g id="mc_gB4"><path class="w" d="M 290 220 H 230"/></g>
+<g id="mc_REb4" class="sym f-rce"><circle cx="230" cy="220" r="2.5"/><circle cx="180" cy="220" r="2.5"/><line class="bc" x1="227" y1="220" x2="183" y2="220"/><line class="bo" x1="227" y1="220" x2="186" y2="206"/></g>
+<g id="mc_gC1"><path class="w" d="M 640 280 H 560"/></g>
+<g id="mc_REc1" class="sym f-rce"><circle cx="560" cy="280" r="2.5"/><circle cx="510" cy="280" r="2.5"/><line class="bc" x1="557" y1="280" x2="513" y2="280"/><line class="bo" x1="557" y1="280" x2="516" y2="266"/></g>
+<g id="mc_gC2"><path class="w" d="M 510 280 H 450"/></g>
+<g id="mc_REc2" class="sym f-rce"><circle cx="450" cy="280" r="2.5"/><circle cx="400" cy="280" r="2.5"/><line class="bc" x1="447" y1="280" x2="403" y2="280"/><line class="bo" x1="447" y1="280" x2="406" y2="266"/></g>
+<g id="mc_gC3"><path class="w" d="M 400 280 H 340"/></g>
+<g id="mc_REc3" class="sym f-rce"><circle cx="340" cy="280" r="2.5"/><circle cx="290" cy="280" r="2.5"/><line class="bc" x1="337" y1="280" x2="293" y2="280"/><line class="bo" x1="337" y1="280" x2="296" y2="266"/></g>
+<g id="mc_gC4"><path class="w" d="M 290 280 H 230"/></g>
+<g id="mc_REc4" class="sym f-rce"><circle cx="230" cy="280" r="2.5"/><circle cx="180" cy="280" r="2.5"/><line class="bc" x1="227" y1="280" x2="183" y2="280"/><line class="bo" x1="227" y1="280" x2="186" y2="266"/></g>
+<g id="mc_gD1"><path class="w" d="M 640 340 H 560"/></g>
+<g id="mc_REd1" class="sym f-rce"><circle cx="560" cy="340" r="2.5"/><circle cx="510" cy="340" r="2.5"/><line class="bc" x1="557" y1="340" x2="513" y2="340"/><line class="bo" x1="557" y1="340" x2="516" y2="326"/></g>
+<g id="mc_gD2"><path class="w" d="M 510 340 H 450"/></g>
+<g id="mc_REd2" class="sym f-rce"><circle cx="450" cy="340" r="2.5"/><circle cx="400" cy="340" r="2.5"/><line class="bc" x1="447" y1="340" x2="403" y2="340"/><line class="bo" x1="447" y1="340" x2="406" y2="326"/></g>
+<g id="mc_gD3"><path class="w" d="M 400 340 H 340"/></g>
+<g id="mc_REd3" class="sym f-rce"><circle cx="340" cy="340" r="2.5"/><circle cx="290" cy="340" r="2.5"/><line class="bc" x1="337" y1="340" x2="293" y2="340"/><line class="bo" x1="337" y1="340" x2="296" y2="326"/></g>
+<g id="mc_gD4"><path class="w" d="M 290 340 H 230"/></g>
+<g id="mc_REd4" class="sym f-rce"><circle cx="230" cy="340" r="2.5"/><circle cx="180" cy="340" r="2.5"/><line class="bc" x1="227" y1="340" x2="183" y2="340"/><line class="bo" x1="227" y1="340" x2="186" y2="326"/></g>
+<g id="mc_gA5"><path class="w" d="M 180 140 H 130 V 280 H 180"/></g>
+<g id="mc_gB5"><path class="w" d="M 180 220 H 90 V 340 H 180"/></g>
+<path class="leader" style="stroke:#E24B4A" d="M 535 150 V 210"/><path class="leader" style="stroke:#E24B4A" d="M 535 290 V 330"/><text x="543" y="184" class="cbor">RE</text><text x="543" y="314" class="cbor">RE</text>
+<path class="leader" style="stroke:#E24B4A" d="M 425 150 V 210"/><path class="leader" style="stroke:#E24B4A" d="M 425 290 V 330"/><text x="433" y="184" class="cbor">RE</text><text x="433" y="314" class="cbor">RE</text>
+<path class="leader" style="stroke:#E24B4A" d="M 315 150 V 210"/><path class="leader" style="stroke:#E24B4A" d="M 315 290 V 330"/><text x="323" y="184" class="cbor">RE</text><text x="323" y="314" class="cbor">RE</text>
+<path class="leader" style="stroke:#E24B4A" d="M 205 150 V 210"/><path class="leader" style="stroke:#E24B4A" d="M 205 290 V 330"/><text x="213" y="184" class="cbor">RE</text><text x="213" y="314" class="cbor">RE</text>
 <text x="340" y="372" text-anchor="middle" class="cnota">cada ruptor corta sus dos contactos a la vez</text>
 
 <!-- bornera 2J3 del armario TT -->
@@ -2256,14 +2278,15 @@ Para agregar un nuevo módulo:
 <text x="668" y="214" class="cbor">8</text>
 <text x="668" y="274" class="cbor">1</text>
 <text x="668" y="334" class="cbor">2</text>
+<text x="704" y="134" class="cbor">D26</text><text x="704" y="214" class="cbor">Z24</text><text x="704" y="274" class="cbor">Z32</text><text x="704" y="334" class="cbor">D30</text>
 
 <!-- =========== ARMARIO FF · VXMAT · columna vertical =========== -->
 <rect class="zona" x="60" y="420" width="280" height="680" rx="10"/>
 <text x="200" y="446" text-anchor="middle" class="ccab">Armario FF</text>
-<text x="200" y="1100" text-anchor="middle" class="ccab">VXMAT</text>
+<text x="200" y="1090" text-anchor="middle" class="ccab">VXMAT</text>
 <path d="M 60 760 H 20" stroke="#3E77E0" stroke-width="1.6" fill="none" marker-end="url(#mc_ar)"/>
-<text x="16" y="748" text-anchor="end" class="cvia">Red RMS</text>
-<text x="16" y="766" text-anchor="end" class="cvia">al PCC</text>
+<text x="2" y="748" class="cvia">Red RMS</text>
+<text x="2" y="780" class="cvia">al PCC</text>
 
 <rect x="90" y="466" width="220" height="200" rx="6" fill="none" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="4 3"/>
 <text x="200" y="486" text-anchor="middle" class="cvia">Tarjeta 1 · Módulo 1</text>
@@ -2277,17 +2300,19 @@ Para agregar un nuevo módulo:
 <g id="mc_tkFSc" class="ct"><rect x="106" y="628" width="14" height="14" rx="2"/></g>
 <text x="128" y="629" class="cbor">10 · TK.CEFS.C.E10</text>
 
-<rect x="90" y="800" width="220" height="270" rx="6" fill="none" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="4 3"/><text x="200" y="822" text-anchor="middle" class="cvia">Tarjeta 1 · Módulo 4</text><text x="200" y="838" text-anchor="middle" class="cvia">salidas TC</text><g id="mc_coS4" class="ct"><rect x="106" y="863" width="14" height="14" rx="2"/></g><text x="128" y="862" class="cbor">6 · TC.CEFS.C.S4</text><g id="mc_coS3" class="ct"><rect x="106" y="923" width="14" height="14" rx="2"/></g><text x="128" y="922" class="cbor">5 · TC.CEFS.A.S3</text><g id="mc_coS2" class="ct"><rect x="106" y="983" width="14" height="14" rx="2"/></g><text x="128" y="982" class="cbor">4 · TC.PCE.C.S2</text><g id="mc_coS1" class="ct"><rect x="106" y="1043" width="14" height="14" rx="2"/></g><text x="128" y="1042" class="cbor">3 · TC.PCE.A.S1</text><g id="mc_tc4"><path class="w" d="M 120 870 H 360"/></g><g id="mc_tc3"><path class="w" d="M 120 930 H 360"/></g><g id="mc_tc2"><path class="w" d="M 120 990 H 360"/></g><g id="mc_tc1"><path class="w" d="M 120 1050 H 360"/></g><rect class="zona" x="360" y="820" width="260" height="270" rx="8"/><text x="490" y="842" text-anchor="middle" class="ccab">Módulo Interf. TT</text><text x="352" y="872" text-anchor="end" class="cbor">6</text><g id="mc_r4_in"><path class="w" d="M 360 880 H 400"/></g><g id="mc_r4" class="coil f-sat"><text x="430" y="856" text-anchor="middle">4</text><path class="zz" d="M 400 880 L 420 866 L 440 880 L 460 866 L 480 880"/></g><text x="398" y="896" class="cbor">+24V</text><path class="leader" style="stroke:var(--text-secondary)" d="M 440 866 H 545"/><g id="mc_r4_ct" class="sym"><circle cx="560" cy="862" r="2.5"/><circle cx="560" cy="898" r="2.5"/><line class="bc" x1="560" y1="862" x2="560" y2="898"/><line class="bo" x1="560" y1="862" x2="574" y2="890"/></g><text x="584" y="854" class="cbor">43</text><text x="584" y="890" class="cbor">44</text><text x="352" y="932" text-anchor="end" class="cbor">5</text><g id="mc_r3_in"><path class="w" d="M 360 940 H 400"/></g><g id="mc_r3" class="coil f-rce"><text x="430" y="916" text-anchor="middle">3</text><path class="zz" d="M 400 940 L 420 926 L 440 940 L 460 926 L 480 940"/></g><text x="398" y="956" class="cbor">+24V</text><path class="leader" style="stroke:var(--text-secondary)" d="M 440 926 H 545"/><g id="mc_r3_ct" class="sym"><circle cx="560" cy="922" r="2.5"/><circle cx="560" cy="958" r="2.5"/><line class="bc" x1="560" y1="922" x2="560" y2="958"/><line class="bo" x1="560" y1="922" x2="574" y2="950"/></g><text x="584" y="914" class="cbor">33</text><text x="584" y="950" class="cbor">34</text><text x="352" y="992" text-anchor="end" class="cbor">4</text><g id="mc_r2_in"><path class="w" d="M 360 1000 H 400"/></g><g id="mc_r2" class="coil f-rzae"><text x="430" y="976" text-anchor="middle">2</text><path class="zz" d="M 400 1000 L 420 986 L 440 1000 L 460 986 L 480 1000"/></g><text x="398" y="1016" class="cbor">+24V</text><path class="leader" style="stroke:var(--text-secondary)" d="M 440 986 H 545"/><g id="mc_r2_ct" class="sym"><circle cx="560" cy="982" r="2.5"/><circle cx="560" cy="1018" r="2.5"/><line class="bc" x1="560" y1="982" x2="560" y2="1018"/><line class="bo" x1="560" y1="982" x2="574" y2="1010"/></g><text x="584" y="974" class="cbor">23</text><text x="584" y="1010" class="cbor">24</text><text x="352" y="1052" text-anchor="end" class="cbor">3</text><g id="mc_r1_in"><path class="w" d="M 360 1060 H 400"/></g><g id="mc_r1" class="coil f-rzae"><text x="430" y="1036" text-anchor="middle">1</text><path class="zz" d="M 400 1060 L 420 1046 L 440 1060 L 460 1046 L 480 1060"/></g><text x="398" y="1076" class="cbor">+24V</text><path class="leader" style="stroke:var(--text-secondary)" d="M 440 1046 H 545"/><g id="mc_r1_ct" class="sym"><circle cx="560" cy="1042" r="2.5"/><circle cx="560" cy="1078" r="2.5"/><line class="bc" x1="560" y1="1042" x2="560" y2="1078"/><line class="bo" x1="560" y1="1042" x2="574" y2="1070"/></g><text x="584" y="1034" class="cbor">13</text><text x="584" y="1070" class="cbor">14</text><g id="mc_gM1"><path class="w" d="M 560 898 H 610 V 1078 H 560"/><path class="w" d="M 560 958 H 610"/><path class="w" d="M 560 1018 H 610"/><path class="w" d="M 610 1078 H 700"/></g><circle cx="610" cy="958" r="3" fill="var(--border-strong)"/><circle cx="610" cy="1018" r="3" fill="var(--border-strong)"/><circle cx="610" cy="1078" r="3" fill="var(--border-strong)"/><g id="mc_oA4"><path class="w" d="M 560 862 H 700"/></g><g id="mc_oA3"><path class="w" d="M 560 922 H 700"/></g><g id="mc_oA2"><path class="w" d="M 560 982 H 700"/></g><g id="mc_oA1"><path class="w" d="M 560 1042 H 700"/></g>
+<rect x="90" y="800" width="220" height="270" rx="6" fill="none" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="4 3"/><text x="200" y="822" text-anchor="middle" class="cvia">Tarjeta 1 · Módulo 4</text><text x="200" y="838" text-anchor="middle" class="cvia">salidas TC</text><g id="mc_coS4" class="ct"><rect x="106" y="863" width="14" height="14" rx="2"/></g><text x="128" y="862" class="cbor">6 · TC.CEFS.C.S4</text><g id="mc_coS3" class="ct"><rect x="106" y="923" width="14" height="14" rx="2"/></g><text x="128" y="922" class="cbor">5 · TC.CEFS.A.S3</text><g id="mc_coS2" class="ct"><rect x="106" y="983" width="14" height="14" rx="2"/></g><text x="128" y="982" class="cbor">4 · TC.PCE.C.S2</text><g id="mc_coS1" class="ct"><rect x="106" y="1043" width="14" height="14" rx="2"/></g><text x="128" y="1042" class="cbor">3 · TC.PCE.A.S1</text><g id="mc_tc4"><path class="w" d="M 120 870 H 360"/></g><g id="mc_tc3"><path class="w" d="M 120 930 H 360"/></g><g id="mc_tc2"><path class="w" d="M 120 990 H 360"/></g><g id="mc_tc1"><path class="w" d="M 120 1050 H 360"/></g><rect class="zona" x="360" y="820" width="260" height="270" rx="8"/><text x="490" y="842" text-anchor="middle" class="ccab">Módulo Interf. TT</text><text x="352" y="864" text-anchor="end" class="cbor">6</text><g id="mc_r4_in"><path class="w" d="M 360 880 H 400"/></g><g id="mc_r4" class="coil f-sat"><text x="430" y="856" text-anchor="middle">4</text><path class="zz" d="M 400 880 L 420 866 L 440 880 L 460 866 L 480 880"/></g><text x="398" y="896" class="cbor">+24V</text><path class="leader" style="stroke:var(--text-secondary)" d="M 440 866 H 545"/><g id="mc_r4_ct" class="sym"><circle cx="560" cy="862" r="2.5"/><circle cx="560" cy="898" r="2.5"/><line class="bc" x1="560" y1="862" x2="560" y2="898"/><line class="bo" x1="560" y1="862" x2="574" y2="890"/></g><text x="584" y="854" class="cbor">43</text><text x="584" y="890" class="cbor">44</text><text x="352" y="924" text-anchor="end" class="cbor">5</text><g id="mc_r3_in"><path class="w" d="M 360 940 H 400"/></g><g id="mc_r3" class="coil f-rce"><text x="430" y="916" text-anchor="middle">3</text><path class="zz" d="M 400 940 L 420 926 L 440 940 L 460 926 L 480 940"/></g><text x="398" y="956" class="cbor">+24V</text><path class="leader" style="stroke:var(--text-secondary)" d="M 440 926 H 545"/><g id="mc_r3_ct" class="sym"><circle cx="560" cy="922" r="2.5"/><circle cx="560" cy="958" r="2.5"/><line class="bc" x1="560" y1="922" x2="560" y2="958"/><line class="bo" x1="560" y1="922" x2="574" y2="950"/></g><text x="584" y="914" class="cbor">33</text><text x="584" y="950" class="cbor">34</text><text x="352" y="984" text-anchor="end" class="cbor">4</text><g id="mc_r2_in"><path class="w" d="M 360 1000 H 400"/></g><g id="mc_r2" class="coil f-rzae"><text x="430" y="976" text-anchor="middle">2</text><path class="zz" d="M 400 1000 L 420 986 L 440 1000 L 460 986 L 480 1000"/></g><text x="398" y="1016" class="cbor">+24V</text><path class="leader" style="stroke:var(--text-secondary)" d="M 440 986 H 545"/><g id="mc_r2_ct" class="sym"><circle cx="560" cy="982" r="2.5"/><circle cx="560" cy="1018" r="2.5"/><line class="bc" x1="560" y1="982" x2="560" y2="1018"/><line class="bo" x1="560" y1="982" x2="574" y2="1010"/></g><text x="584" y="974" class="cbor">23</text><text x="584" y="1010" class="cbor">24</text><text x="352" y="1044" text-anchor="end" class="cbor">3</text><g id="mc_r1_in"><path class="w" d="M 360 1060 H 400"/></g><g id="mc_r1" class="coil f-rzae"><text x="430" y="1036" text-anchor="middle">1</text><path class="zz" d="M 400 1060 L 420 1046 L 440 1060 L 460 1046 L 480 1060"/></g><text x="398" y="1076" class="cbor">+24V</text><path class="leader" style="stroke:var(--text-secondary)" d="M 440 1046 H 545"/><g id="mc_r1_ct" class="sym"><circle cx="560" cy="1042" r="2.5"/><circle cx="560" cy="1078" r="2.5"/><line class="bc" x1="560" y1="1042" x2="560" y2="1078"/><line class="bo" x1="560" y1="1042" x2="574" y2="1070"/></g><text x="584" y="1034" class="cbor">13</text><text x="584" y="1070" class="cbor">14</text><g id="mc_gM1"><path class="w" d="M 560 898 H 610 V 1078 H 560"/><path class="w" d="M 560 958 H 610"/><path class="w" d="M 560 1018 H 610"/><path class="w" d="M 610 1078 H 700"/></g><circle cx="610" cy="958" r="3" fill="var(--border-strong)"/><circle cx="610" cy="1018" r="3" fill="var(--border-strong)"/><circle cx="610" cy="1078" r="3" fill="var(--border-strong)"/><g id="mc_oA4"><path class="w" d="M 560 862 H 700"/></g><g id="mc_oA3"><path class="w" d="M 560 922 H 700"/></g><g id="mc_oA2"><path class="w" d="M 560 982 H 700"/></g><g id="mc_oA1"><path class="w" d="M 560 1042 H 700"/></g>
 
 <!-- borneras P43 (controles) y P41 (comandos) -->
 <line class="zona" x1="430" y1="500" x2="430" y2="660"/>
 <text x="430" y="492" text-anchor="middle" class="cvia">P43</text>
+<text x="422" y="524" text-anchor="end" class="cbor">B3</text><text x="422" y="559" text-anchor="end" class="cbor">B4</text><text x="422" y="594" text-anchor="end" class="cbor">C1</text><text x="422" y="629" text-anchor="end" class="cbor">C2</text>
 <line class="zona" x1="700" y1="840" x2="700" y2="1100"/>
 <text x="700" y="832" text-anchor="middle" class="cvia">P41</text><text x="710" y="854" class="cbor">A4</text><text x="710" y="914" class="cbor">A3</text><text x="710" y="974" class="cbor">A2</text><text x="710" y="1034" class="cbor">A1</text><text x="710" y="1070" class="cbor">M1 · –48V</text>
 
 <!-- =========== ARMARIO MC =========== -->
 <rect class="zona" x="690" y="60" width="1000" height="1040" rx="10"/>
 <text x="710" y="84" class="ccab">Local Técnico Tobalaba · armario MC</text>
+<text x="710" y="104" class="cvia">P1 · CE S1 · MX643-B</text>
 
 <!-- 2J9 y la alimentación del bucle -->
 <line class="zona" x1="1600" y1="110" x2="1600" y2="220"/>
@@ -2299,7 +2324,7 @@ Para agregar un nuevo módulo:
 <rect x="1470" y="132" width="60" height="16" rx="2" fill="var(--surface-1)" stroke="var(--border-strong)" stroke-width="1.3"/>
 <text x="1500" y="126" text-anchor="middle" class="cbor">f1</text>
 <g id="mc_g48b"><path class="w" d="M 1470 140 H 1410"/></g>
-<g id="mc_ctPCEa" class="sym f-rzae"><circle cx="1410" cy="140" r="2.5"/><circle cx="1350" cy="140" r="2.5"/><line class="bc" x1="1407" y1="140" x2="1353" y2="140"/><line class="bo" x1="1407" y1="140" x2="1356" y2="126"/><text x="1320" y="126" text-anchor="end">D2 · D3</text></g>
+<g id="mc_ctPCEa" class="sym f-rzae"><circle cx="1410" cy="140" r="2.5"/><circle cx="1350" cy="140" r="2.5"/><line class="bc" x1="1407" y1="140" x2="1353" y2="140"/><line class="bo" x1="1407" y1="140" x2="1356" y2="126"/><text x="1320" y="126" text-anchor="end">D3 · D2</text></g>
 <g id="mc_g48c"><path class="w" d="M 1350 140 H 640"/></g>
 
 <g id="mc_g0a"><path class="w" d="M 1600 220 H 1530"/></g>
@@ -2307,15 +2332,15 @@ Para agregar un nuevo módulo:
 <rect x="1470" y="212" width="60" height="16" rx="2" fill="var(--surface-1)" stroke="var(--border-strong)" stroke-width="1.3"/>
 <text x="1500" y="206" text-anchor="middle" class="cbor">f2</text>
 <g id="mc_g0b"><path class="w" d="M 1470 220 H 1410"/></g>
-<g id="mc_ctPCEb" class="sym f-rzae"><circle cx="1410" cy="220" r="2.5"/><circle cx="1350" cy="220" r="2.5"/><line class="bc" x1="1407" y1="220" x2="1353" y2="220"/><line class="bo" x1="1407" y1="220" x2="1356" y2="206"/><text x="1320" y="224" text-anchor="end">C2 · C3</text></g>
+<g id="mc_ctPCEb" class="sym f-rzae"><circle cx="1410" cy="220" r="2.5"/><circle cx="1350" cy="220" r="2.5"/><line class="bc" x1="1407" y1="220" x2="1353" y2="220"/><line class="bo" x1="1407" y1="220" x2="1356" y2="206"/><text x="1320" y="206" text-anchor="end">C3 · C2</text></g>
 <g id="mc_g0c"><path class="w" d="M 1350 220 H 640"/></g>
 
-<g id="mc_coPCE" class="coil f-rzae"><text x="1380" y="278" text-anchor="middle">R.PCE.S1 · K2</text><path class="zz" d="M 1340 296 L 1360 282 L 1380 296 L 1400 282 L 1420 296"/></g>
+<g id="mc_coPCE" class="coil f-rzae"><text x="1380" y="278" text-anchor="middle">R.PCE S1 · K2</text><path class="zz" d="M 1340 296 L 1360 282 L 1380 296 L 1400 282 L 1420 296"/></g>
 <path class="leader" style="stroke:#3E77E0" d="M 1380 282 V 130"/><path class="leader" style="stroke:#3E77E0" d="M 1380 310 V 350"/>
-<text x="1512" y="300" class="cbor">+48V</text>
+<text x="1512" y="300" class="cbor">Z16 · +48V</text>
 <g id="mc_gPCE1"><path class="w" d="M 1420 296 H 1500"/></g>
 
-<!-- los tres contactos del R.PCE.S1 en columna, alimentados por el medio -->
+<!-- los tres contactos del R.PCE S1 en columna, alimentados por el medio -->
 <g id="mc_gPCE2"><path class="w" d="M 1340 296 H 1180 V 430"/></g>
 <circle cx="1180" cy="430" r="3.5" fill="var(--border-strong)"/><circle cx="1280" cy="430" r="3.5" fill="var(--border-strong)"/>
 <circle cx="1580" cy="430" r="3.5" fill="var(--border-strong)"/>
@@ -2328,11 +2353,11 @@ Para agregar un nuevo módulo:
 <g id="mc_ctK2B" class="sym f-rzae"><circle cx="1390" cy="430" r="2.5"/><circle cx="1450" cy="430" r="2.5"/><line class="bc" x1="1393" y1="430" x2="1447" y2="430"/><line class="bo" x1="1393" y1="430" x2="1444" y2="418"/></g>
 <g id="mc_gPP2"><path class="w" d="M 1450 430 H 1580"/></g>
 
-<!-- el cable del R.PCE.S1 sigue al A2 de la P41 -->
+<!-- el cable del R.PCE S1 sigue al A2 de la P41 -->
 <g id="mc_gPCEin"><path class="w" d="M 1580 430 H 1640 V 982 H 700"/></g>
 
 <!-- bobina del K2B, debajo de su contacto; su lado A va al A1 -->
-<g id="mc_coK2B" class="coil f-rzae"><text x="1420" y="524" text-anchor="middle">K2B</text><path class="zz" d="M 1380 498 L 1400 486 L 1420 498 L 1440 486 L 1460 498"/><text x="1470" y="502">A</text></g>
+<g id="mc_coK2B" class="coil f-rzae"><text x="1420" y="524" text-anchor="middle">K2B</text><path class="zz" d="M 1380 498 L 1400 486 L 1420 498 L 1440 486 L 1460 498"/><text x="1466" y="490">A</text></g>
 <path class="leader" style="stroke:#3E77E0" d="M 1420 484 V 440"/>
 <g id="mc_gK2B0"><path class="w" d="M 1380 498 H 1330"/></g>
 <text x="1322" y="502" text-anchor="end">+48V</text>
@@ -2356,11 +2381,9 @@ Para agregar un nuevo módulo:
 <path class="leader" style="stroke:#E24B4A" d="M 896 284 V 470 H 930 V 490 M 930 490 V 560"/>
 <text x="1030" y="470" class="cnota">del K3</text>
 <path class="leader" style="stroke:#2BA6A6" d="M 930 774 V 590"/><path class="leader" style="stroke:#2BA6A6" d="M 930 798 V 820"/>
-<text x="864" y="694" text-anchor="end" class="cnota">del K1</text>
+<text x="864" y="710" text-anchor="end" class="cnota">del K1</text>
 
-<!-- Mando del CEFS. La alimentacion entra por el extremo del Z8/D16/Z12 y recorre
-     PRIMERO el contacto del K1A y el puente, y recien al final llega a la bobina K1,
-     cuyo otro extremo va al 0V del Z10. Asi no se saltan los contactos. -->
+<!-- Mando del CEFS: +48V, bobina K1, Z10, puente exterior Z10-D14, [K1B || D1-D2], K1A, D16 (0V). -->
 <!-- nodo del D14. De ese nodo salen dos
      ramas en PARALELO: el contacto del K1B y, puenteándolo, el propio D1·D2 del K1.
      Las dos se juntan y siguen por el contacto del K1A hasta el 0V. -->
@@ -2370,7 +2393,7 @@ Para agregar un nuevo módulo:
 <g id="mc_gK1a"><path class="w" d="M 760 880 V 786 H 890"/></g>
 <g id="mc_coCEFS" class="coil f-sat"><text x="930" y="768" text-anchor="middle">R.CEFS1 · K1</text><path class="zz" d="M 890 786 L 910 774 L 930 786 L 950 774 L 970 786"/></g>
 <g id="mc_gK1b"><path class="w" d="M 970 786 H 1040"/></g>
-<text x="1052" y="778" class="cbor">Z10 · +48V</text>
+<text x="1052" y="778" class="cbor">+48V</text><text x="752" y="790" text-anchor="end" class="cbor">Z10</text><circle cx="760" cy="786" r="3.5" fill="var(--border-strong)"/>
 
 <!-- puente del D1·D2 sobre el contacto del K1B -->
 <g id="mc_gSelA"><path class="w" d="M 800 880 V 828 H 900"/></g>
@@ -2378,7 +2401,7 @@ Para agregar un nuevo módulo:
 <g id="mc_gSelB"><path class="w" d="M 960 828 H 1010 V 880"/></g>
 
 <!-- la linea del 0V: D14 · K1B · K1A -->
-<g id="mc_gD14"><path class="w" d="M 760 880 H 800"/></g><text x="752" y="884" text-anchor="end" class="cbor">D14</text>
+<g id="mc_gD14"><path class="w" d="M 760 880 H 800"/></g><text x="768" y="874" class="cbor">D14</text>
 <circle cx="760" cy="880" r="3.5" fill="var(--border-strong)"/>
 <circle cx="800" cy="880" r="3.5" fill="var(--border-strong)"/>
 <circle cx="1010" cy="880" r="3.5" fill="var(--border-strong)"/>
@@ -2390,21 +2413,24 @@ Para agregar un nuevo módulo:
 <g id="mc_gCut2"><path class="w" d="M 1150 880 H 1180"/></g>
 <g id="mc_g0Vout"><path class="w" d="M 1180 880 H 1190"/></g>
 <g id="mc_gD16"><path class="w" d="M 1190 880 H 1196"/></g>
-<text x="1206" y="884" class="cbor">Z8 · D16 · Z12 · 0V</text>
+<text x="1206" y="884" class="cbor">D16 · 0V</text>
 
 <!-- bobina del K1B, debajo de su contacto -->
-<g id="mc_coK1B" class="coil f-rce"><text x="910" y="944" text-anchor="middle">K1B</text><path class="zz" d="M 878 918 L 894 906 L 910 918 L 926 906 L 942 918"/><text x="950" y="922">C</text></g>
+<g id="mc_coK1B" class="coil f-rce"><text x="910" y="944" text-anchor="middle">K1B</text><path class="zz" d="M 878 918 L 894 906 L 910 918 L 926 906 L 942 918"/><text x="948" y="910">C</text></g>
 <path class="leader" style="stroke:#E24B4A" d="M 910 904 V 890"/>
 <g id="mc_gK1B0"><path class="w" d="M 878 918 H 838"/></g>
 <text x="830" y="922" text-anchor="end">+48V</text>
 <g id="mc_gK1Bin"><path class="w" d="M 942 918 H 990 V 950 H 744 V 862 H 700"/></g>
 
 <!-- bobina del K1A, arriba de su contacto -->
-<g id="mc_coK1A" class="coil f-sat"><text x="1120" y="792" text-anchor="middle">K1A</text><path class="zz" d="M 1096 818 L 1112 806 L 1128 818 L 1144 806 L 1160 818"/><text x="1168" y="822">A</text></g>
+<g id="mc_coK1A" class="coil f-sat"><text x="1120" y="792" text-anchor="middle">K1A</text><path class="zz" d="M 1096 818 L 1112 806 L 1128 818 L 1144 806 L 1160 818"/><text x="1166" y="810">A</text></g>
 <path class="leader" style="stroke:#2BA6A6" d="M 1120 822 V 870"/>
 <g id="mc_gK1A0"><path class="w" d="M 1096 818 H 1056"/></g>
 <text x="1048" y="822" text-anchor="end">+48V</text>
-<g id="mc_gK1Ain"><path class="w" d="M 1160 818 H 1260 V 968 H 720 V 922 H 700"/></g>
+<g id="mc_gK1Ain"><path class="w" d="M 1160 818 H 1260 V 968 H 728 V 922 H 700"/></g>
+
+<g id="mc_diodos" fill="var(--text-primary)" stroke="var(--text-primary)" stroke-width="1.8"><path d="M 753 500 L 765 493 V 507 Z"/><path d="M 753 493 V 507"/><path d="M 753 550 L 765 543 V 557 Z"/><path d="M 753 543 V 557"/><path d="M 753 600 L 765 593 V 607 Z"/><path d="M 753 593 V 607"/><path d="M 753 650 L 765 643 V 657 Z"/><path d="M 753 643 V 657"/></g>
+<text x="770" y="944" class="cbor">Z8</text><text x="1200" y="962" class="cbor">Z12</text><text x="1400" y="976" class="cbor">Z02</text><text x="1400" y="1036" class="cbor">Z04</text>
 
 <!-- leyenda -->
 <line x1="40" y1="1140" x2="80" y2="1140" class="w"/><text x="88" y="1144" class="cnota">sin corriente</text>
@@ -2417,7 +2443,7 @@ Para agregar un nuevo módulo:
 <section class="v2-pasos" aria-label="Qué está pasando">
 <div class="v2-pasos-head"><span>Qué está pasando</span><i></i><em id="mc_pasoN"></em></div>
 <ol id="mc_pasos">
-<li data-c="#3E77E0"><b>1</b><span><strong>Bucle alimentado</strong> — R.PCE.S1 energizado y retenido por su sello: D2·D3 y C2·C3 del 2J9 cerrados</span></li>
+<li data-c="#3E77E0"><b>1</b><span><strong>Bucle alimentado</strong> — R.PCE S1 en reposo (caído): D3·D2 y C3·C2 del 2J9 cerrados</span></li>
 <li data-c="#E24B4A"><b>2</b><span><strong>R.CE.S1</strong> — bucle íntegro, sin ruptores golpeados: sube TK.CE.C.E8</span></li>
 <li data-c="#1D9E75"><b>3</b><span><strong>R.CEFS1</strong> — enclavado por el pulso de cierre: sube TK.CEFS.C.E10</span></li>
 </ol>
@@ -2433,8 +2459,8 @@ Para agregar un nuevo módulo:
 </fieldset>
 <fieldset class="grp" style="--gc:#6d9bf0">
 <legend>2 · PCC · prueba del corte (pulsos)</legend>
-<div class="v2-fila"><span>TC.PCE.C.S2</span><button class="btn v2-acc" id="mc_btnPrueba" style="--bc:#3E77E0">Prueba</button></div>
-<div class="v2-fila"><span>TC.PCE.A.S1</span><button class="btn v2-acc" id="mc_btnReponer" style="--bc:#3E77E0">Reponer</button></div>
+<div class="v2-fila"><span>TC.PCE.A.S1 · abrir</span><button class="btn v2-acc" id="mc_btnPrueba" style="--bc:#3E77E0">Prueba</button></div>
+<div class="v2-fila"><span>TC.PCE.C.S2 · cerrar</span><button class="btn v2-acc" id="mc_btnReponer" style="--bc:#3E77E0">Reponer</button></div>
 <div class="v2-fila"><span id="mc_estPCE" style="font-size:12.5px"></span></div>
 </fieldset>
 <fieldset class="grp" style="--gc:#2fbf8f">
@@ -2450,6 +2476,298 @@ Para agregar un nuevo módulo:
 <fieldset class="grp" style="--gc:#6d9bf0">
 <legend>5 · Módulo enganchado</legend>
 <div class="v2-fila"><span>Tobalaba</span><button class="btn" type="button" onclick="irModulo('mod-l4za')">Condición de Zona A</button></div>
+</fieldset>
+</aside>
+</div>
+</main>
+</section>
+
+<!-- ================= MÓDULO: MANDO CE / CEFS · LAS MERCEDES (S11) ================= -->
+
+<section id="mod-l4cefs11" class="mod v2">
+<main class="v2-app">
+<div class="v2-top">
+<button class="btn v2-back" onclick="irMenu()">&#8592; Menú</button>
+<div class="v2-tit">
+<h1>Mando <span>CE · CEFS</span> · Bucle de ruptores S11 · Las Mercedes</h1>
+<p class="sub">1202-HDD-04-0473-30573 hoja 21 · Túnel y Estación · Armario TT · Armario FF (VXMAT) · Local Técnico Estación Las Mercedes, armario MC</p>
+</div>
+<div class="ctrl v2-tools">
+<button class="btn v2-ir" type="button" onclick="irModulo('mod-l4zg')">📘 Cómo funciona · Zona G →</button>
+<button class="btn" type="button" data-v2-abrir="ms_guia">Guía</button>
+<button class="btn" id="ms_btnFit">Ajustar</button>
+<label title="Zoom"><span class="v2-sr">Zoom</span><input type="range" id="ms_zoom" min="30" max="140" value="100"></label>
+<span id="ms_zoomVal" class="v2-mono" style="font-size:12px;color:var(--text-secondary)">100%</span>
+</div>
+</div>
+<div class="v2-drawer" id="ms_guia" hidden>
+<div class="v2-drawer-head"><b>Guía rápida</b><button class="btn" type="button" data-v2-cerrar="ms_guia" aria-label="Cerrar guía">✕</button></div>
+<div class="cont">
+<p><b>Qué estás viendo:</b> por dónde suben al PCC los <b>controles</b> de un corte de emergencia y por dónde bajan los <b>comandos</b> con que el PCC arma o desarma el CEFS. Es la cañería entre la vía y el puesto de mando.</p>
+<p><b>Los controles (TK, suben):</b> los contactos auxiliares de los relés del armario MC llegan por la bornera P43 a las entradas del MUX1 en la Tarjeta 1 · Módulo 1 del VXMAT, y de ahí a la red RMS hacia el PCC. Cada relé informa con <b>dos</b> señales, abierto y cerrado, no con una sola.</p>
+<p><b>Los comandos (TC, bajan):</b> el PCC manda por la Tarjeta 1 · Módulo 4 (Módulo Interf. TT). Cada salida excita una bobina de +24 V cuyo contacto sale por la bornera P41 al armario MC.</p>
+<p><b>Lo importante del CEFS:</b> el comando es un <b>pulso</b>, no una orden sostenida. Con <b>TC.CEFS.C.S4</b> el contacto queda <b>enclavado</b> y deja pasar el 0V; con <b>TC.CEFS.A.S3</b> se desenclava el K1A y se corta el paso. El relé se mantiene solo hasta que llega el pulso contrario.</p>
+<p><b>La prueba del corte (PCE):</b> la <b>A</b> es de abrir y la <b>C</b> de cerrar el bucle. Con <b>TC.PCE.A.S1</b> el PCC energiza el R.PCE S11, que abre D3·D2 y C3·C2: el bucle queda abierto igual que si se operara un ruptor. Con <b>TC.PCE.C.S2</b> el R.PCE S11 cae y el bucle se cierra.</p>
+<p><b>El puente Z10–D14:</b> la bobina del R.CEFS11 sale por el <b>Z10</b> y vuelve a entrar por el <b>D14</b> con un puente hecho por fuera de la tarjeta. El otro extremo de la bobina va al +48V.</p>
+<p><b>Ojo con el 0V:</b> no nace en la P41. El 0V viene aparte, del borne <b>D16</b> del armario MC. Por la P41 solo pasa el contacto que abre o cierra ese camino.</p>
+</div>
+</div>
+<div class="v2-body">
+<div class="v2-left">
+<div class="scrollwrap" id="ms_wrap">
+<svg id="ms_plano" width="1720" height="1180" viewBox="0 0 1720 1180" role="img">
+<defs><marker id="ms_ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M1,1 L8,4.5 L1,8" fill="none" stroke="#3E77E0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+
+<!-- =========== TÚNEL Y ESTACIÓN · arriba a la izquierda =========== -->
+<rect class="zona" x="40" y="60" width="600" height="330" rx="10"/>
+<text x="340" y="84" text-anchor="middle" class="ccab">Túnel y Estación</text>
+<text x="340" y="102" text-anchor="middle" class="cvia">Bucle de ruptores S11</text>
+
+<g id="ms_gA1"><path class="w" d="M 640 140 H 560"/></g>
+<g id="ms_REa1" class="sym f-rce"><circle cx="560" cy="140" r="2.5"/><circle cx="510" cy="140" r="2.5"/><line class="bc" x1="557" y1="140" x2="513" y2="140"/><line class="bo" x1="557" y1="140" x2="516" y2="126"/></g>
+<g id="ms_gA2"><path class="w" d="M 510 140 H 450"/></g>
+<g id="ms_REa2" class="sym f-rce"><circle cx="450" cy="140" r="2.5"/><circle cx="400" cy="140" r="2.5"/><line class="bc" x1="447" y1="140" x2="403" y2="140"/><line class="bo" x1="447" y1="140" x2="406" y2="126"/></g>
+<g id="ms_gA3"><path class="w" d="M 400 140 H 340"/></g>
+<g id="ms_REa3" class="sym f-rce"><circle cx="340" cy="140" r="2.5"/><circle cx="290" cy="140" r="2.5"/><line class="bc" x1="337" y1="140" x2="293" y2="140"/><line class="bo" x1="337" y1="140" x2="296" y2="126"/></g>
+<g id="ms_gA4"><path class="w" d="M 290 140 H 230"/></g>
+<g id="ms_REa4" class="sym f-rce"><circle cx="230" cy="140" r="2.5"/><circle cx="180" cy="140" r="2.5"/><line class="bc" x1="227" y1="140" x2="183" y2="140"/><line class="bo" x1="227" y1="140" x2="186" y2="126"/></g>
+<g id="ms_gB1"><path class="w" d="M 640 220 H 560"/></g>
+<g id="ms_REb1" class="sym f-rce"><circle cx="560" cy="220" r="2.5"/><circle cx="510" cy="220" r="2.5"/><line class="bc" x1="557" y1="220" x2="513" y2="220"/><line class="bo" x1="557" y1="220" x2="516" y2="206"/></g>
+<g id="ms_gB2"><path class="w" d="M 510 220 H 450"/></g>
+<g id="ms_REb2" class="sym f-rce"><circle cx="450" cy="220" r="2.5"/><circle cx="400" cy="220" r="2.5"/><line class="bc" x1="447" y1="220" x2="403" y2="220"/><line class="bo" x1="447" y1="220" x2="406" y2="206"/></g>
+<g id="ms_gB3"><path class="w" d="M 400 220 H 340"/></g>
+<g id="ms_REb3" class="sym f-rce"><circle cx="340" cy="220" r="2.5"/><circle cx="290" cy="220" r="2.5"/><line class="bc" x1="337" y1="220" x2="293" y2="220"/><line class="bo" x1="337" y1="220" x2="296" y2="206"/></g>
+<g id="ms_gB4"><path class="w" d="M 290 220 H 230"/></g>
+<g id="ms_REb4" class="sym f-rce"><circle cx="230" cy="220" r="2.5"/><circle cx="180" cy="220" r="2.5"/><line class="bc" x1="227" y1="220" x2="183" y2="220"/><line class="bo" x1="227" y1="220" x2="186" y2="206"/></g>
+<g id="ms_gC1"><path class="w" d="M 640 280 H 560"/></g>
+<g id="ms_REc1" class="sym f-rce"><circle cx="560" cy="280" r="2.5"/><circle cx="510" cy="280" r="2.5"/><line class="bc" x1="557" y1="280" x2="513" y2="280"/><line class="bo" x1="557" y1="280" x2="516" y2="266"/></g>
+<g id="ms_gC2"><path class="w" d="M 510 280 H 450"/></g>
+<g id="ms_REc2" class="sym f-rce"><circle cx="450" cy="280" r="2.5"/><circle cx="400" cy="280" r="2.5"/><line class="bc" x1="447" y1="280" x2="403" y2="280"/><line class="bo" x1="447" y1="280" x2="406" y2="266"/></g>
+<g id="ms_gC3"><path class="w" d="M 400 280 H 340"/></g>
+<g id="ms_REc3" class="sym f-rce"><circle cx="340" cy="280" r="2.5"/><circle cx="290" cy="280" r="2.5"/><line class="bc" x1="337" y1="280" x2="293" y2="280"/><line class="bo" x1="337" y1="280" x2="296" y2="266"/></g>
+<g id="ms_gC4"><path class="w" d="M 290 280 H 230"/></g>
+<g id="ms_REc4" class="sym f-rce"><circle cx="230" cy="280" r="2.5"/><circle cx="180" cy="280" r="2.5"/><line class="bc" x1="227" y1="280" x2="183" y2="280"/><line class="bo" x1="227" y1="280" x2="186" y2="266"/></g>
+<g id="ms_gD1"><path class="w" d="M 640 340 H 560"/></g>
+<g id="ms_REd1" class="sym f-rce"><circle cx="560" cy="340" r="2.5"/><circle cx="510" cy="340" r="2.5"/><line class="bc" x1="557" y1="340" x2="513" y2="340"/><line class="bo" x1="557" y1="340" x2="516" y2="326"/></g>
+<g id="ms_gD2"><path class="w" d="M 510 340 H 450"/></g>
+<g id="ms_REd2" class="sym f-rce"><circle cx="450" cy="340" r="2.5"/><circle cx="400" cy="340" r="2.5"/><line class="bc" x1="447" y1="340" x2="403" y2="340"/><line class="bo" x1="447" y1="340" x2="406" y2="326"/></g>
+<g id="ms_gD3"><path class="w" d="M 400 340 H 340"/></g>
+<g id="ms_REd3" class="sym f-rce"><circle cx="340" cy="340" r="2.5"/><circle cx="290" cy="340" r="2.5"/><line class="bc" x1="337" y1="340" x2="293" y2="340"/><line class="bo" x1="337" y1="340" x2="296" y2="326"/></g>
+<g id="ms_gD4"><path class="w" d="M 290 340 H 230"/></g>
+<g id="ms_REd4" class="sym f-rce"><circle cx="230" cy="340" r="2.5"/><circle cx="180" cy="340" r="2.5"/><line class="bc" x1="227" y1="340" x2="183" y2="340"/><line class="bo" x1="227" y1="340" x2="186" y2="326"/></g>
+<g id="ms_gA5"><path class="w" d="M 180 140 H 130 V 280 H 180"/></g>
+<g id="ms_gB5"><path class="w" d="M 180 220 H 90 V 340 H 180"/></g>
+<path class="leader" style="stroke:#E24B4A" d="M 535 150 V 210"/><path class="leader" style="stroke:#E24B4A" d="M 535 290 V 330"/><text x="543" y="184" class="cbor">RE</text><text x="543" y="314" class="cbor">RE</text>
+<path class="leader" style="stroke:#E24B4A" d="M 425 150 V 210"/><path class="leader" style="stroke:#E24B4A" d="M 425 290 V 330"/><text x="433" y="184" class="cbor">RE</text><text x="433" y="314" class="cbor">RE</text>
+<path class="leader" style="stroke:#E24B4A" d="M 315 150 V 210"/><path class="leader" style="stroke:#E24B4A" d="M 315 290 V 330"/><text x="323" y="184" class="cbor">RE</text><text x="323" y="314" class="cbor">RE</text>
+<path class="leader" style="stroke:#E24B4A" d="M 205 150 V 210"/><path class="leader" style="stroke:#E24B4A" d="M 205 290 V 330"/><text x="213" y="184" class="cbor">RE</text><text x="213" y="314" class="cbor">RE</text>
+<text x="340" y="372" text-anchor="middle" class="cnota">cada ruptor corta sus dos contactos a la vez</text>
+
+<!-- bornera 2J3 del armario TT -->
+<line class="zona" x1="660" y1="110" x2="660" y2="360"/>
+<text x="660" y="102" text-anchor="middle" class="cvia">2J3 · TT</text>
+<text x="668" y="134" class="cbor">7</text>
+<text x="668" y="214" class="cbor">8</text>
+<text x="668" y="274" class="cbor">1</text>
+<text x="668" y="334" class="cbor">2</text>
+<text x="704" y="134" class="cbor">D26</text><text x="704" y="214" class="cbor">Z24</text><text x="704" y="274" class="cbor">Z32</text><text x="704" y="334" class="cbor">D30</text>
+
+<!-- =========== ARMARIO FF · VXMAT · columna vertical =========== -->
+<rect class="zona" x="60" y="420" width="280" height="680" rx="10"/>
+<text x="200" y="446" text-anchor="middle" class="ccab">Armario FF</text>
+<text x="200" y="1090" text-anchor="middle" class="ccab">VXMAT</text>
+<path d="M 60 760 H 20" stroke="#3E77E0" stroke-width="1.6" fill="none" marker-end="url(#ms_ar)"/>
+<text x="2" y="748" class="cvia">Red RMS</text>
+<text x="2" y="780" class="cvia">al PCC</text>
+
+<rect x="90" y="466" width="220" height="200" rx="6" fill="none" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="200" y="486" text-anchor="middle" class="cvia">Tarjeta 1 · Módulo 1</text>
+<text x="200" y="502" text-anchor="middle" class="cvia">MUX1 · entradas</text>
+<g id="ms_tkCEa" class="ct"><rect x="106" y="523" width="14" height="14" rx="2"/></g>
+<text x="128" y="524" class="cbor">7 · TK.CE.A.E7</text>
+<g id="ms_tkCEc" class="ct"><rect x="106" y="558" width="14" height="14" rx="2"/></g>
+<text x="128" y="559" class="cbor">8 · TK.CE.C.E8</text>
+<g id="ms_tkFSa" class="ct"><rect x="106" y="593" width="14" height="14" rx="2"/></g>
+<text x="128" y="594" class="cbor">9 · TK.CEFS.A.E9</text>
+<g id="ms_tkFSc" class="ct"><rect x="106" y="628" width="14" height="14" rx="2"/></g>
+<text x="128" y="629" class="cbor">10 · TK.CEFS.C.E10</text>
+
+<rect x="90" y="800" width="220" height="270" rx="6" fill="none" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="4 3"/><text x="200" y="822" text-anchor="middle" class="cvia">Tarjeta 1 · Módulo 4</text><text x="200" y="838" text-anchor="middle" class="cvia">salidas TC</text><g id="ms_coS4" class="ct"><rect x="106" y="863" width="14" height="14" rx="2"/></g><text x="128" y="862" class="cbor">6 · TC.CEFS.C.S4</text><g id="ms_coS3" class="ct"><rect x="106" y="923" width="14" height="14" rx="2"/></g><text x="128" y="922" class="cbor">5 · TC.CEFS.A.S3</text><g id="ms_coS2" class="ct"><rect x="106" y="983" width="14" height="14" rx="2"/></g><text x="128" y="982" class="cbor">4 · TC.PCE.C.S2</text><g id="ms_coS1" class="ct"><rect x="106" y="1043" width="14" height="14" rx="2"/></g><text x="128" y="1042" class="cbor">3 · TC.PCE.A.S1</text><g id="ms_tc4"><path class="w" d="M 120 870 H 360"/></g><g id="ms_tc3"><path class="w" d="M 120 930 H 360"/></g><g id="ms_tc2"><path class="w" d="M 120 990 H 360"/></g><g id="ms_tc1"><path class="w" d="M 120 1050 H 360"/></g><rect class="zona" x="360" y="820" width="260" height="270" rx="8"/><text x="490" y="842" text-anchor="middle" class="ccab">Módulo Interf. TT</text><text x="352" y="864" text-anchor="end" class="cbor">6</text><g id="ms_r4_in"><path class="w" d="M 360 880 H 400"/></g><g id="ms_r4" class="coil f-sat"><text x="430" y="856" text-anchor="middle">4</text><path class="zz" d="M 400 880 L 420 866 L 440 880 L 460 866 L 480 880"/></g><text x="398" y="896" class="cbor">+24V</text><path class="leader" style="stroke:var(--text-secondary)" d="M 440 866 H 545"/><g id="ms_r4_ct" class="sym"><circle cx="560" cy="862" r="2.5"/><circle cx="560" cy="898" r="2.5"/><line class="bc" x1="560" y1="862" x2="560" y2="898"/><line class="bo" x1="560" y1="862" x2="574" y2="890"/></g><text x="584" y="854" class="cbor">43</text><text x="584" y="890" class="cbor">44</text><text x="352" y="924" text-anchor="end" class="cbor">5</text><g id="ms_r3_in"><path class="w" d="M 360 940 H 400"/></g><g id="ms_r3" class="coil f-rce"><text x="430" y="916" text-anchor="middle">3</text><path class="zz" d="M 400 940 L 420 926 L 440 940 L 460 926 L 480 940"/></g><text x="398" y="956" class="cbor">+24V</text><path class="leader" style="stroke:var(--text-secondary)" d="M 440 926 H 545"/><g id="ms_r3_ct" class="sym"><circle cx="560" cy="922" r="2.5"/><circle cx="560" cy="958" r="2.5"/><line class="bc" x1="560" y1="922" x2="560" y2="958"/><line class="bo" x1="560" y1="922" x2="574" y2="950"/></g><text x="584" y="914" class="cbor">33</text><text x="584" y="950" class="cbor">34</text><text x="352" y="984" text-anchor="end" class="cbor">4</text><g id="ms_r2_in"><path class="w" d="M 360 1000 H 400"/></g><g id="ms_r2" class="coil f-rzae"><text x="430" y="976" text-anchor="middle">2</text><path class="zz" d="M 400 1000 L 420 986 L 440 1000 L 460 986 L 480 1000"/></g><text x="398" y="1016" class="cbor">+24V</text><path class="leader" style="stroke:var(--text-secondary)" d="M 440 986 H 545"/><g id="ms_r2_ct" class="sym"><circle cx="560" cy="982" r="2.5"/><circle cx="560" cy="1018" r="2.5"/><line class="bc" x1="560" y1="982" x2="560" y2="1018"/><line class="bo" x1="560" y1="982" x2="574" y2="1010"/></g><text x="584" y="974" class="cbor">23</text><text x="584" y="1010" class="cbor">24</text><text x="352" y="1044" text-anchor="end" class="cbor">3</text><g id="ms_r1_in"><path class="w" d="M 360 1060 H 400"/></g><g id="ms_r1" class="coil f-rzae"><text x="430" y="1036" text-anchor="middle">1</text><path class="zz" d="M 400 1060 L 420 1046 L 440 1060 L 460 1046 L 480 1060"/></g><text x="398" y="1076" class="cbor">+24V</text><path class="leader" style="stroke:var(--text-secondary)" d="M 440 1046 H 545"/><g id="ms_r1_ct" class="sym"><circle cx="560" cy="1042" r="2.5"/><circle cx="560" cy="1078" r="2.5"/><line class="bc" x1="560" y1="1042" x2="560" y2="1078"/><line class="bo" x1="560" y1="1042" x2="574" y2="1070"/></g><text x="584" y="1034" class="cbor">13</text><text x="584" y="1070" class="cbor">14</text><g id="ms_gM1"><path class="w" d="M 560 898 H 610 V 1078 H 560"/><path class="w" d="M 560 958 H 610"/><path class="w" d="M 560 1018 H 610"/><path class="w" d="M 610 1078 H 700"/></g><circle cx="610" cy="958" r="3" fill="var(--border-strong)"/><circle cx="610" cy="1018" r="3" fill="var(--border-strong)"/><circle cx="610" cy="1078" r="3" fill="var(--border-strong)"/><g id="ms_oA4"><path class="w" d="M 560 862 H 700"/></g><g id="ms_oA3"><path class="w" d="M 560 922 H 700"/></g><g id="ms_oA2"><path class="w" d="M 560 982 H 700"/></g><g id="ms_oA1"><path class="w" d="M 560 1042 H 700"/></g>
+
+<!-- borneras P43 (controles) y P41 (comandos) -->
+<line class="zona" x1="430" y1="500" x2="430" y2="660"/>
+<text x="430" y="492" text-anchor="middle" class="cvia">P43</text>
+<text x="422" y="524" text-anchor="end" class="cbor">B3</text><text x="422" y="559" text-anchor="end" class="cbor">B4</text><text x="422" y="594" text-anchor="end" class="cbor">C1</text><text x="422" y="629" text-anchor="end" class="cbor">C2</text>
+<line class="zona" x1="700" y1="840" x2="700" y2="1100"/>
+<text x="700" y="832" text-anchor="middle" class="cvia">P41</text><text x="710" y="854" class="cbor">A4</text><text x="710" y="914" class="cbor">A3</text><text x="710" y="974" class="cbor">A2</text><text x="710" y="1034" class="cbor">A1</text><text x="710" y="1070" class="cbor">M1 · –48V</text>
+
+<!-- =========== ARMARIO MC =========== -->
+<rect class="zona" x="690" y="60" width="1000" height="1040" rx="10"/>
+<text x="710" y="84" class="ccab">Local Técnico Las Mercedes · armario MC</text>
+<text x="710" y="104" class="cvia">P1 · CE S11 · MX643-B</text>
+
+<!-- 2J7 y la alimentación del bucle -->
+<line class="zona" x1="1600" y1="110" x2="1600" y2="220"/>
+<text x="1600" y="102" text-anchor="middle" class="cvia">2J7</text>
+<text x="1618" y="144">1 · +48V</text>
+<text x="1618" y="194">11 · 0V</text>
+<g id="ms_g48a"><path class="w" d="M 1600 140 H 1530"/></g>
+<text x="1560" y="132" text-anchor="middle" class="cbor">Z28</text>
+<rect x="1470" y="132" width="60" height="16" rx="2" fill="var(--surface-1)" stroke="var(--border-strong)" stroke-width="1.3"/>
+<text x="1500" y="126" text-anchor="middle" class="cbor">f1</text>
+<g id="ms_g48b"><path class="w" d="M 1470 140 H 1410"/></g>
+<g id="ms_ctPCEa" class="sym f-rzae"><circle cx="1410" cy="140" r="2.5"/><circle cx="1350" cy="140" r="2.5"/><line class="bc" x1="1407" y1="140" x2="1353" y2="140"/><line class="bo" x1="1407" y1="140" x2="1356" y2="126"/><text x="1320" y="126" text-anchor="end">D3 · D2</text></g>
+<g id="ms_g48c"><path class="w" d="M 1350 140 H 640"/></g>
+
+<g id="ms_g0a"><path class="w" d="M 1600 220 H 1530"/></g>
+<text x="1560" y="212" text-anchor="middle" class="cbor">D22</text>
+<rect x="1470" y="212" width="60" height="16" rx="2" fill="var(--surface-1)" stroke="var(--border-strong)" stroke-width="1.3"/>
+<text x="1500" y="206" text-anchor="middle" class="cbor">f2</text>
+<g id="ms_g0b"><path class="w" d="M 1470 220 H 1410"/></g>
+<g id="ms_ctPCEb" class="sym f-rzae"><circle cx="1410" cy="220" r="2.5"/><circle cx="1350" cy="220" r="2.5"/><line class="bc" x1="1407" y1="220" x2="1353" y2="220"/><line class="bo" x1="1407" y1="220" x2="1356" y2="206"/><text x="1320" y="206" text-anchor="end">C3 · C2</text></g>
+<g id="ms_g0c"><path class="w" d="M 1350 220 H 640"/></g>
+
+<g id="ms_coPCE" class="coil f-rzae"><text x="1380" y="278" text-anchor="middle">R.PCE S11 · K2</text><path class="zz" d="M 1340 296 L 1360 282 L 1380 296 L 1400 282 L 1420 296"/></g>
+<path class="leader" style="stroke:#3E77E0" d="M 1380 282 V 130"/><path class="leader" style="stroke:#3E77E0" d="M 1380 310 V 350"/>
+<text x="1512" y="300" class="cbor">Z16 · +48V</text>
+<g id="ms_gPCE1"><path class="w" d="M 1420 296 H 1500"/></g>
+
+<!-- los tres contactos del R.PCE S11 en columna, alimentados por el medio -->
+<g id="ms_gPCE2"><path class="w" d="M 1340 296 H 1180 V 430"/></g>
+<circle cx="1180" cy="430" r="3.5" fill="var(--border-strong)"/><circle cx="1280" cy="430" r="3.5" fill="var(--border-strong)"/>
+<circle cx="1580" cy="430" r="3.5" fill="var(--border-strong)"/>
+<g id="ms_gPS1"><path class="w" d="M 1280 430 V 360 H 1350"/></g>
+<g id="ms_ctPSello" class="sym f-rzae"><circle cx="1350" cy="360" r="2.5"/><circle cx="1410" cy="360" r="2.5"/><line class="bc" x1="1353" y1="360" x2="1407" y2="360"/><line class="bo" x1="1353" y1="360" x2="1404" y2="348"/></g>
+<g id="ms_gPS2"><path class="w" d="M 1410 360 H 1580 V 430"/></g>
+
+<!-- el contacto del K2B, puenteado por el anterior -->
+<g id="ms_gPP0"><path class="w" d="M 1180 430 H 1280"/></g><g id="ms_gPP1"><path class="w" d="M 1280 430 H 1390"/></g>
+<g id="ms_ctK2B" class="sym f-rzae"><circle cx="1390" cy="430" r="2.5"/><circle cx="1450" cy="430" r="2.5"/><line class="bc" x1="1393" y1="430" x2="1447" y2="430"/><line class="bo" x1="1393" y1="430" x2="1444" y2="418"/></g>
+<g id="ms_gPP2"><path class="w" d="M 1450 430 H 1580"/></g>
+
+<!-- el cable del R.PCE S11 sigue al A2 de la P41 -->
+<g id="ms_gPCEin"><path class="w" d="M 1580 430 H 1640 V 982 H 700"/></g>
+
+<!-- bobina del K2B, debajo de su contacto; su lado A va al A1 -->
+<g id="ms_coK2B" class="coil f-rzae"><text x="1420" y="524" text-anchor="middle">K2B</text><path class="zz" d="M 1380 498 L 1400 486 L 1420 498 L 1440 486 L 1460 498"/><text x="1466" y="490">A</text></g>
+<path class="leader" style="stroke:#3E77E0" d="M 1420 484 V 440"/>
+<g id="ms_gK2B0"><path class="w" d="M 1380 498 H 1330"/></g>
+<text x="1322" y="502" text-anchor="end">+48V</text>
+<g id="ms_gK2Bin"><path class="w" d="M 1460 498 H 1660 V 1042 H 700"/></g>
+
+<!-- R.CE.S11 · K3 entre los bornes 1 y 2 -->
+<g id="ms_gRet1"><path class="w" d="M 640 280 H 860"/></g>
+<g id="ms_coCE" class="coil f-rce"><text x="896" y="262" text-anchor="middle">R.CE.S11 · K3</text><path class="zz" d="M 860 280 L 878 264 L 896 280 L 914 264 L 932 280"/></g>
+<g id="ms_gRet2"><path class="w" d="M 932 280 H 980 V 340 H 640"/></g>
+
+<!-- los cuatro auxiliares, en columna, con sus cables hacia la P43 -->
+<g id="ms_ctCEa" class="sym f-rce"><circle cx="900" cy="500" r="2.5"/><circle cx="960" cy="500" r="2.5"/><line class="bc" x1="903" y1="500" x2="957" y2="500"/><line class="bo" x1="903" y1="500" x2="954" y2="486"/><text x="1030" y="504">A3 · A2</text></g>
+<g id="ms_gTKa"><path class="w" d="M 900 500 H 610 V 530 H 120"/></g><text x="470" y="524" text-anchor="middle" class="cbor">B14</text>
+<g id="ms_ctCEc" class="sym f-rce"><circle cx="900" cy="550" r="2.5"/><circle cx="960" cy="550" r="2.5"/><line class="bc" x1="903" y1="550" x2="957" y2="550"/><line class="bo" x1="903" y1="550" x2="954" y2="536"/><text x="1030" y="554">A1 · A2</text></g>
+<g id="ms_gTKc"><path class="w" d="M 900 550 H 580 V 565 H 120"/></g><text x="470" y="559" text-anchor="middle" class="cbor">B16</text>
+<g id="ms_ctFSa" class="sym f-sat"><circle cx="900" cy="600" r="2.5"/><circle cx="960" cy="600" r="2.5"/><line class="bc" x1="903" y1="600" x2="957" y2="600"/><line class="bo" x1="903" y1="600" x2="954" y2="586"/><text x="1030" y="604">A1 · A2</text></g>
+<g id="ms_gTKfa"><path class="w" d="M 900 600 H 550 V 600 H 120"/></g><text x="470" y="594" text-anchor="middle" class="cbor">B10</text>
+<g id="ms_ctFSc" class="sym f-sat"><circle cx="900" cy="650" r="2.5"/><circle cx="960" cy="650" r="2.5"/><line class="bc" x1="903" y1="650" x2="957" y2="650"/><line class="bo" x1="903" y1="650" x2="954" y2="636"/><text x="1030" y="654">A3 · A2</text></g>
+<g id="ms_gTKfc"><path class="w" d="M 900 650 H 520 V 635 H 120"/></g><text x="470" y="629" text-anchor="middle" class="cbor">B12</text><g id="ms_gCom"><path class="w" d="M 200 700 H 490 V 690 H 1010 V 500"/><path class="w" d="M 960 500 H 1010"/><path class="w" d="M 960 550 H 1010"/><path class="w" d="M 960 600 H 1010"/><path class="w" d="M 960 650 H 1010"/></g><text x="200" y="720" text-anchor="middle" class="cvia">MUX1 · Com P3</text><text x="470" y="684" text-anchor="middle" class="cbor">B06 · E3</text><text x="1024" y="694" class="cnota">común A2 · sale del último contacto</text><circle cx="1010" cy="500" r="3" fill="var(--border-strong)"/><circle cx="1010" cy="550" r="3" fill="var(--border-strong)"/><circle cx="1010" cy="600" r="3" fill="var(--border-strong)"/><circle cx="1010" cy="650" r="3" fill="var(--border-strong)"/>
+
+<path class="leader" style="stroke:#E24B4A" d="M 896 284 V 470 H 930 V 490 M 930 490 V 560"/>
+<text x="1030" y="470" class="cnota">del K3</text>
+<path class="leader" style="stroke:#2BA6A6" d="M 930 774 V 590"/><path class="leader" style="stroke:#2BA6A6" d="M 930 798 V 820"/>
+<text x="864" y="710" text-anchor="end" class="cnota">del K1</text>
+
+<!-- Mando del CEFS: +48V, bobina K1, Z10, puente exterior Z10-D14, [K1B || D1-D2], K1A, D16 (0V). -->
+<!-- nodo del D14. De ese nodo salen dos
+     ramas en PARALELO: el contacto del K1B y, puenteándolo, el propio D1·D2 del K1.
+     Las dos se juntan y siguen por el contacto del K1A hasta el 0V. -->
+<text x="700" y="760" class="cvia">Mando del CEFS</text>
+
+<!-- bobina, entre su contacto D1·D2 y los auxiliares -->
+<g id="ms_gK1a"><path class="w" d="M 760 880 V 786 H 890"/></g>
+<g id="ms_coCEFS" class="coil f-sat"><text x="930" y="768" text-anchor="middle">R.CEFS11 · K1</text><path class="zz" d="M 890 786 L 910 774 L 930 786 L 950 774 L 970 786"/></g>
+<g id="ms_gK1b"><path class="w" d="M 970 786 H 1040"/></g>
+<text x="1052" y="778" class="cbor">+48V</text><text x="752" y="790" text-anchor="end" class="cbor">Z10</text><circle cx="760" cy="786" r="3.5" fill="var(--border-strong)"/>
+
+<!-- puente del D1·D2 sobre el contacto del K1B -->
+<g id="ms_gSelA"><path class="w" d="M 800 880 V 828 H 900"/></g>
+<g id="ms_ctSello" class="sym f-sat"><circle cx="900" cy="828" r="2.5"/><circle cx="960" cy="828" r="2.5"/><line class="bc" x1="903" y1="828" x2="957" y2="828"/><line class="bo" x1="903" y1="828" x2="954" y2="816"/><text x="894" y="818" text-anchor="end">D1</text><text x="966" y="818">D2</text></g>
+<g id="ms_gSelB"><path class="w" d="M 960 828 H 1010 V 880"/></g>
+
+<!-- la linea del 0V: D14 · K1B · K1A -->
+<g id="ms_gD14"><path class="w" d="M 760 880 H 800"/></g><text x="768" y="874" class="cbor">D14</text>
+<circle cx="760" cy="880" r="3.5" fill="var(--border-strong)"/>
+<circle cx="800" cy="880" r="3.5" fill="var(--border-strong)"/>
+<circle cx="1010" cy="880" r="3.5" fill="var(--border-strong)"/>
+<g id="ms_gPul1"><path class="w" d="M 800 880 H 880"/></g>
+<g id="ms_ctK1B" class="sym f-rce"><circle cx="880" cy="880" r="2.5"/><circle cx="940" cy="880" r="2.5"/><line class="bc" x1="883" y1="880" x2="937" y2="880"/><line class="bo" x1="883" y1="880" x2="934" y2="868"/></g>
+<g id="ms_gPul2"><path class="w" d="M 940 880 H 1010"/></g>
+<g id="ms_gCut1"><path class="w" d="M 1010 880 H 1090"/></g>
+<g id="ms_ctK1A" class="sym f-sat"><circle cx="1090" cy="880" r="2.5"/><circle cx="1150" cy="880" r="2.5"/><line class="bc" x1="1093" y1="880" x2="1147" y2="880"/><line class="bo" x1="1093" y1="880" x2="1144" y2="868"/></g>
+<g id="ms_gCut2"><path class="w" d="M 1150 880 H 1180"/></g>
+<g id="ms_g0Vout"><path class="w" d="M 1180 880 H 1190"/></g>
+<g id="ms_gD16"><path class="w" d="M 1190 880 H 1196"/></g>
+<text x="1206" y="884" class="cbor">D16 · 0V</text>
+
+<!-- bobina del K1B, debajo de su contacto -->
+<g id="ms_coK1B" class="coil f-rce"><text x="910" y="944" text-anchor="middle">K1B</text><path class="zz" d="M 878 918 L 894 906 L 910 918 L 926 906 L 942 918"/><text x="948" y="910">C</text></g>
+<path class="leader" style="stroke:#E24B4A" d="M 910 904 V 890"/>
+<g id="ms_gK1B0"><path class="w" d="M 878 918 H 838"/></g>
+<text x="830" y="922" text-anchor="end">+48V</text>
+<g id="ms_gK1Bin"><path class="w" d="M 942 918 H 990 V 950 H 744 V 862 H 700"/></g>
+
+<!-- bobina del K1A, arriba de su contacto -->
+<g id="ms_coK1A" class="coil f-sat"><text x="1120" y="792" text-anchor="middle">K1A</text><path class="zz" d="M 1096 818 L 1112 806 L 1128 818 L 1144 806 L 1160 818"/><text x="1166" y="810">A</text></g>
+<path class="leader" style="stroke:#2BA6A6" d="M 1120 822 V 870"/>
+<g id="ms_gK1A0"><path class="w" d="M 1096 818 H 1056"/></g>
+<text x="1048" y="822" text-anchor="end">+48V</text>
+<g id="ms_gK1Ain"><path class="w" d="M 1160 818 H 1260 V 968 H 728 V 922 H 700"/></g>
+
+<g id="ms_diodos" fill="var(--text-primary)" stroke="var(--text-primary)" stroke-width="1.8"><path d="M 753 500 L 765 493 V 507 Z"/><path d="M 753 493 V 507"/><path d="M 753 550 L 765 543 V 557 Z"/><path d="M 753 543 V 557"/><path d="M 753 600 L 765 593 V 607 Z"/><path d="M 753 593 V 607"/><path d="M 753 650 L 765 643 V 657 Z"/><path d="M 753 643 V 657"/></g>
+<text x="770" y="944" class="cbor">Z8</text><text x="1200" y="962" class="cbor">Z12</text><text x="1400" y="976" class="cbor">Z02</text><text x="1400" y="1036" class="cbor">Z04</text>
+
+<!-- leyenda -->
+<line x1="40" y1="1140" x2="80" y2="1140" class="w"/><text x="88" y="1144" class="cnota">sin corriente</text>
+<line x1="200" y1="1140" x2="240" y2="1140" class="w live"/><text x="248" y="1144" class="cnota">con corriente</text>
+<line x1="380" y1="1140" x2="420" y2="1140" class="leader" style="stroke:#2BA6A6"/><text x="428" y="1144" class="cnota">enlace mecánico (color del relé)</text>
+
+</svg>
+</div>
+
+<section class="v2-pasos" aria-label="Qué está pasando">
+<div class="v2-pasos-head"><span>Qué está pasando</span><i></i><em id="ms_pasoN"></em></div>
+<ol id="ms_pasos">
+<li data-c="#3E77E0"><b>1</b><span><strong>Bucle alimentado</strong> — R.PCE S11 en reposo (caído): D3·D2 y C3·C2 del 2J7 cerrados</span></li>
+<li data-c="#E24B4A"><b>2</b><span><strong>R.CE.S11</strong> — bucle íntegro, sin ruptores golpeados: sube TK.CE.C.E8</span></li>
+<li data-c="#1D9E75"><b>3</b><span><strong>R.CEFS11</strong> — enclavado por el pulso de cierre: sube TK.CEFS.C.E10</span></li>
+</ol>
+<div id="ms_status"></div>
+</section>
+</div>
+<aside class="panel v2-panel" aria-label="Controles">
+<div class="v2-panel-head"><h2>Controles</h2><button class="btn" type="button" id="ms_btnReset">Reponer todo</button></div>
+<div class="v2-chips" id="ms_chips"></div>
+<fieldset class="grp" style="--gc:#f06a69">
+<legend>1 · Bucle de ruptores S11</legend>
+<label><span>Ruptor RE golpeado (abre el bucle)</span><input type="checkbox" class="peligro" id="ms_cbCE"></label>
+</fieldset>
+<fieldset class="grp" style="--gc:#6d9bf0">
+<legend>2 · PCC · prueba del corte (pulsos)</legend>
+<div class="v2-fila"><span>TC.PCE.A.S1 · abrir</span><button class="btn v2-acc" id="ms_btnPrueba" style="--bc:#3E77E0">Prueba</button></div>
+<div class="v2-fila"><span>TC.PCE.C.S2 · cerrar</span><button class="btn v2-acc" id="ms_btnReponer" style="--bc:#3E77E0">Reponer</button></div>
+<div class="v2-fila"><span id="ms_estPCE" style="font-size:12.5px"></span></div>
+</fieldset>
+<fieldset class="grp" style="--gc:#2fbf8f">
+<legend>3 · PCC · CEFS (pulsos)</legend>
+<div class="v2-fila"><span>TC.CEFS.C.S4</span><button class="btn v2-acc" id="ms_btnCierre" style="--bc:#1D9E75">Comando CIERRE</button></div>
+<div class="v2-fila"><span>TC.CEFS.A.S3</span><button class="btn v2-acc" id="ms_btnAbierto" style="--bc:#1D9E75">Comando ABIERTO</button></div>
+<div class="v2-fila"><span id="ms_estFS" style="font-size:12.5px"></span></div>
+</fieldset>
+<fieldset class="grp" style="--gc:#e8b45a">
+<legend>4 · Controles que llegan al PCC</legend>
+<div class="v2-fila"><span id="ms_tks" class="v2-mono" style="font-size:12.5px;line-height:1.8"></span></div>
+</fieldset>
+<fieldset class="grp" style="--gc:#6d9bf0">
+<legend>5 · Módulo enganchado</legend>
+<div class="v2-fila"><span>Las Mercedes</span><button class="btn" type="button" onclick="irModulo('mod-l4zg')">Condición de Zona G</button></div>
 </fieldset>
 </aside>
 </div>
@@ -5600,6 +5918,9 @@ var MODULOS = [
   { id:"mod-l4cefs", grupo:"CE", tipo:"plano", linea:"LÍNEA 4", titulo:"Mando CE · CEFS · Tobalaba",
   desc:"Cómo suben al PCC los controles del corte de emergencia y cómo bajan los comandos que arman el CEFS. El sello del K1A y el 0V del D16.",
   disponible:true },
+  { id:"mod-l4cefs11", grupo:"CE", tipo:"plano", linea:"LÍNEA 4", titulo:"Mando CE · CEFS · Las Mercedes (S11)",
+  desc:"El mismo mando de Tobalaba en la otra punta de la línea: bucle de ruptores S11, R.CE.S11, prueba del corte y CEFS, con los bornes de la hoja 21.",
+  disponible:true },
   { id:"mod-l4zcm", grupo:"ZPlano", tipo:"plano", linea:"LÍNEA 4", titulo:"Condición Zona C · L4",
   desc:"La hoja completa: del pupitre al PCC, por el cable túnel hasta el armario MC de Las Torres, con el CE S4, el CEFS y el reparto a los armarios TT.",
   disponible:true },
@@ -7696,7 +8017,7 @@ g('mc_zoom').oninput=function(){setZoom(parseFloat(this.value));};
 g('mc_btnFit').onclick=fit;
 
 // sello: el comando del PCC es un PULSO, el contacto queda enclavado hasta el pulso contrario
-var st = { ce:false, sello:false, k2:true, pulso:null, pulsoP:null };
+var st = { ce:false, sello:false, k2:false, pulso:null, pulsoP:null };
 var ST0 = JSON.parse(JSON.stringify(st));
 var PASOS = [
   {ok:function(r){return r.alim;}, bloq:function(r){return !r.alim;}},
@@ -7705,7 +8026,7 @@ var PASOS = [
 ];
 function chips(r){
   V2.chips('mc_chips', [
-    r.pce ? ['no','Prueba PCE · R.PCE.S1 caído'] : null,
+    r.pce ? ['no','Prueba PCE · R.PCE S1 energizado'] : null,
     r.rce ? ['si','TK.CE.C.E8 · bucle sano'] : ['no','TK.CE.A.E7 · bucle abierto'],
     r.rcefs ? ['si','TK.CEFS.C.E10 · CEFS armado'] : ['','TK.CEFS.A.E9 · CEFS desarmado']
   ]);
@@ -7716,13 +8037,14 @@ function setOn(id,on){var e=g(id);if(e)e.classList.toggle('on',!!on);}
 
 function solve(){
   var r={};
-  // R.PCE.S1 con autorretención: en reposo está ENERGIZADO (Z02 con tensión por la salida
-  // TC.PCE.C.S2 cerrada) y retenido por su propio contacto. Sus contactos D2·D3 y C2·C3 alimentan el bucle.
-  r.z02   = st.pulsoP !== 'prueba';  // el pulso TC.PCE.C.S2 abre la salida: Z02 sin tensión
-  r.k2b   = st.pulsoP === 'reponer'; // el pulso TC.PCE.A.S1 excita el K2B: su contacto puentea el sello
+  // R.PCE S1 (K2): en reposo está CAÍDO y sus contactos D3·D2 y C3·C2 (cerrados en reposo) alimentan el bucle.
+  // A = abrir: el pulso TC.PCE.A.S1 excita el K2B, el K2 se energiza, queda sellado y abre el bucle (prueba).
+  // C = cerrar: el pulso TC.PCE.C.S2 corta Z02, el K2 cae y el bucle se vuelve a cerrar.
+  r.z02   = st.pulsoP !== 'reponer';
+  r.k2b   = st.pulsoP === 'prueba';
   r.k2    = st.k2;
-  r.pce   = !r.k2;                  // prueba: R.PCE.S1 caído
-  r.alim  = r.k2;                   // D2·D3 y C2·C3 cerrados
+  r.pce   = r.k2;                   // prueba: R.PCE S1 energizado
+  r.alim  = !r.k2;                  // D3·D2 y C3·C2 cerrados
   r.bucle = r.alim && !st.ce;       // y ningún ruptor golpeado
   r.rce   = r.bucle;                // bobina R.CE.S1 energizada
   r.sello = st.sello;               // contacto 43/44 del Módulo Interf. TT
@@ -7733,17 +8055,17 @@ function solve(){
 function render(){
   var r = solve();
 
-  // alimentación: 2J9 -> fusible -> contacto del R.PCE.S1
+  // alimentación: 2J9 -> fusible -> contacto del R.PCE S1
   setOn('mc_coPCE', r.k2);
-  // Z02 -> [sello del R.PCE.S1 || contacto del K2B] -> bobina R.PCE.S1 -> +48V
+  // Z02 -> [sello del R.PCE S1 || contacto del K2B] -> bobina R.PCE S1 -> +48V
   setOn('mc_ctPSello', r.k2);
   setOn('mc_ctK2B', r.k2b);
   setOn('mc_coK2B', r.k2b);
   setW('mc_gK2Bin', r.k2b); setW('mc_gK2B0', r.k2b);
-  setW('mc_coS1', r.k2b); setW('mc_coS2', st.pulsoP === 'prueba');
+  setW('mc_coS1', r.k2b); setW('mc_coS2', st.pulsoP === 'reponer');
   setW('mc_gPS1', r.k2); setW('mc_gPS2', r.k2);
-  // la rama del K2B solo conduce mientras dura el pulso de reposición;
-  // después la corriente sigue por el sello del propio R.PCE.S1
+  // la rama del K2B solo conduce mientras dura el pulso de prueba (abrir);
+  // después la corriente sigue por el sello del propio R.PCE S1
   setW('mc_gPP0', r.k2);    // tramo comun: del nodo de entrada al del puente
   setW('mc_gPP1', r.k2 && r.k2b); setW('mc_gPP2', r.k2 && r.k2b);
   setW('mc_gPCEin', r.k2);
@@ -7753,14 +8075,15 @@ function render(){
   setW('mc_gPCE1', r.k2); setW('mc_gPCE2', r.k2);
   setW('mc_g48c', r.alim); setW('mc_g0c', r.alim);
   // los ruptores cortan sus dos contactos a la vez
-  ['mc_REa1','mc_REa2','mc_REa3','mc_REb1','mc_REb2','mc_REb3'].forEach(function(k,i){
-    setOn(k, !(st.ce && (i===1 || i===4)));   // el del medio es el que se golpea
+  // golpeado: el segundo ruptor del tramo 7/8. Hasta él llega tensión; de ahí en adelante, nada
+  ['a','b','c','d'].forEach(function(l){
+    for(var k=1;k<=4;k++) setOn('mc_RE'+l+k, !(st.ce && k===2 && (l==='a' || l==='b')));
   });
-  ['mc_gA1','mc_gA2','mc_gA3','mc_gA4'].forEach(function(k,i){
-    setW(k, r.alim && !(st.ce && i>=2));
+  ['A','B'].forEach(function(G){
+    for(var k=1;k<=5;k++) setW('mc_g'+G+k, r.alim && !(st.ce && k>=3));
   });
-  ['mc_gB1','mc_gB2','mc_gB3','mc_gB4'].forEach(function(k,i){
-    setW(k, r.alim && !(st.ce && i>=2));
+  ['C','D'].forEach(function(G){
+    for(var k=1;k<=4;k++) setW('mc_g'+G+k, r.bucle);
   });
   setW('mc_gRet1', r.bucle); setW('mc_gRet2', r.bucle);
   setOn('mc_coCE', r.rce);
@@ -7786,7 +8109,7 @@ function render(){
   // Módulo Interf. TT: mientras dura el pulso, su relé se energiza, el contacto
   // conmuta y la corriente sale por su borne hacia la P41.
   var act = { r4: st.pulso === 'cierre',  r3: st.pulso === 'abierto',
-              r2: st.pulsoP === 'prueba', r1: r.k2b };
+              r2: st.pulsoP === 'reponer', r1: r.k2b };
   [['r4','tc4','oA4'],['r3','tc3','oA3'],['r1','tc1','oA1']].forEach(function(q){
     var on = act[q[0]];
     setOn('mc_'+q[0], on);            // la bobina de +24V
@@ -7798,7 +8121,7 @@ function render(){
   // TC.PCE.C.S2: en reposo su contacto está CERRADO y da tensión a A2 -> Z02; el pulso lo abre
   setOn('mc_r2', act.r2); setOn('mc_r2_ct', r.z02);
   setW('mc_tc2', act.r2); setW('mc_r2_in', act.r2);
-  setW('mc_oA2', r.k2 && r.z02);    // corriente hacia la bobina del R.PCE.S1
+  setW('mc_oA2', r.k2 && r.z02);    // corriente hacia la bobina del R.PCE S1
   setW('mc_gM1', act.r4 || act.r3 || act.r1 || (r.k2 && r.z02));   // el común de -48V
   setW('mc_gD16', true); setW('mc_g0Vout', true);
   // el 0V entra por el K1A y avanza; el K1B abierto lo desvia por el D1·D2
@@ -7818,9 +8141,9 @@ function render(){
   setOn('mc_tkCEa', !r.rce); setOn('mc_tkCEc', r.rce);
   setOn('mc_tkFSa', !r.rcefs); setOn('mc_tkFSc', r.rcefs);
 
-  g('mc_estPCE').textContent = r.k2 ? 'R.PCE.S1 energizado · retenido por su sello · bucle alimentado'
-                                    : 'R.PCE.S1 caído · D2·D3 y C2·C3 abiertos · reponer con TC.PCE.A.S1';
-  g('mc_estPCE').style.color = r.k2 ? '#3E77E0' : '#E24B4A';
+  g('mc_estPCE').textContent = r.k2 ? 'R.PCE S1 energizado y sellado · D3·D2 y C3·C2 abiertos · cerrar con TC.PCE.C.S2'
+                                    : 'R.PCE S1 en reposo · D3·D2 y C3·C2 cerrados · bucle alimentado';
+  g('mc_estPCE').style.color = r.k2 ? '#E24B4A' : '#3E77E0';
   g('mc_estFS').textContent = r.rcefs ? 'R.CEFS1 energizado · contacto enclavado'
                                      : 'R.CEFS1 caído · contacto desenclavado';
   g('mc_estFS').style.color = r.rcefs ? '#EF9F27' : 'var(--text-secondary)';
@@ -7833,11 +8156,10 @@ function render(){
 
   var m;
   if(r.pce){
-    m = 'PRUEBA DEL BUCLE: el pulso TC.PCE.C.S2 abre su salida y deja Z02 sin tensión. Cae el R.PCE.S1: '
-      + 'se abre su sello y se abren D2·D3 y C2·C3 del 2J9, así que los dos hilos quedan sin alimentación y el '
-      + 'R.CE.S1 cae igual que con un ruptor golpeado. Al terminar el pulso Z02 vuelve, pero con el sello abierto '
-      + 'el R.PCE.S1 no vuelve solo: queda caído hasta el pulso TC.PCE.A.S1, que excita el K2B, puentea el sello '
-      + 'y lo vuelve a energizar.';
+    m = 'PRUEBA DEL BUCLE: el pulso TC.PCE.A.S1 excita el K2B y energiza el R.PCE S1, que queda retenido por su sello. '
+      + 'Al energizarse abre D3·D2 y C3·C2 del 2J9: los dos hilos quedan sin alimentación y el R.CE.S1 cae, igual que si '
+      + 'se operara un ruptor. El bucle sigue abierto hasta el pulso TC.PCE.C.S2, que corta la tensión del Z02, hace caer '
+      + 'el R.PCE S1 y cierra el bucle otra vez.';
   } else if(!r.bucle){
     m = 'RUPTOR GOLPEADO: corta sus dos contactos a la vez, se abre el bucle S1 y la bobina R.CE.S1 se '
       + 'desenergiza. Al PCC sube TK.CE.A.E7 en vez de TK.CE.C.E8.';
@@ -7862,8 +8184,8 @@ function pulso(tipo){
 g('mc_btnCierre').onclick = function(){ pulso('cierre'); };
 function pulsoP(tipo){
   st.pulsoP = tipo;
-  if(tipo === 'prueba') st.k2 = false;   // Z02 sin tensión: cae y abre su sello
-  else st.k2 = true;                      // el K2B puentea el sello (Z02 con tensión)
+  if(tipo === 'prueba') st.k2 = true;    // A = abrir: el K2B energiza el K2 y queda sellado
+  else st.k2 = false;                     // C = cerrar: Z02 sin tensión, el K2 cae
   render();
   setTimeout(function(){ st.pulsoP = null; render(); }, 1400);
 }
@@ -7871,6 +8193,197 @@ g('mc_btnPrueba').onclick = function(){ pulsoP('prueba'); };
 g('mc_btnReponer').onclick = function(){ pulsoP('reponer'); };
 g('mc_btnAbierto').onclick = function(){ pulso('abierto'); };
 g('mc_btnReset').onclick = function(){ V2.reponer('mod-l4cefs', st, ST0, render); };
+render();
+})();
+
+
+/* ============ MÓDULO: MANDO CE / CEFS · LAS MERCEDES (S11) ============ */
+(function(){
+function g(id){return document.getElementById(id);}
+var BW=1720, BH=1180;
+function setZoom(p){var s=g('ms_plano');if(!s)return;s.setAttribute('width',Math.round(BW*p/100));s.setAttribute('height',Math.round(BH*p/100));g('ms_zoom').value=p;g('ms_zoomVal').textContent=Math.round(p)+'%';}
+function fit(){ setZoom(V2.fit('ms_wrap', BW, BH)); }
+MODFIT['mod-l4cefs11'] = fit;
+g('ms_zoom').oninput=function(){setZoom(parseFloat(this.value));};
+g('ms_btnFit').onclick=fit;
+
+// sello: el comando del PCC es un PULSO, el contacto queda enclavado hasta el pulso contrario
+var st = { ce:false, sello:false, k2:false, pulso:null, pulsoP:null };
+var ST0 = JSON.parse(JSON.stringify(st));
+var PASOS = [
+  {ok:function(r){return r.alim;}, bloq:function(r){return !r.alim;}},
+  {ok:function(r){return r.rce;},  bloq:function(r){return r.alim && !r.rce;}},
+  {ok:function(r){return r.rcefs;}}
+];
+function chips(r){
+  V2.chips('ms_chips', [
+    r.pce ? ['no','Prueba PCE · R.PCE S11 energizado'] : null,
+    r.rce ? ['si','TK.CE.C.E8 · bucle sano'] : ['no','TK.CE.A.E7 · bucle abierto'],
+    r.rcefs ? ['si','TK.CEFS.C.E10 · CEFS armado'] : ['','TK.CEFS.A.E9 · CEFS desarmado']
+  ]);
+}
+
+function setW(id,on){var e=g(id);if(!e)return;e.querySelectorAll('.w').forEach(function(w){w.classList.toggle('live',!!on);});}
+function setOn(id,on){var e=g(id);if(e)e.classList.toggle('on',!!on);}
+
+function solve(){
+  var r={};
+  // R.PCE S11 (K2): en reposo está CAÍDO y sus contactos D3·D2 y C3·C2 (cerrados en reposo) alimentan el bucle.
+  // A = abrir: el pulso TC.PCE.A.S1 excita el K2B, el K2 se energiza, queda sellado y abre el bucle (prueba).
+  // C = cerrar: el pulso TC.PCE.C.S2 corta Z02, el K2 cae y el bucle se vuelve a cerrar.
+  r.z02   = st.pulsoP !== 'reponer';
+  r.k2b   = st.pulsoP === 'prueba';
+  r.k2    = st.k2;
+  r.pce   = r.k2;                   // prueba: R.PCE S11 energizado
+  r.alim  = !r.k2;                  // D3·D2 y C3·C2 cerrados
+  r.bucle = r.alim && !st.ce;       // y ningún ruptor golpeado
+  r.rce   = r.bucle;                // bobina R.CE.S11 energizada
+  r.sello = st.sello;               // contacto 43/44 del Módulo Interf. TT
+  r.rcefs = r.sello;                // el 0V de D16 llega al K1 solo con el sello puesto
+  return r;
+}
+
+function render(){
+  var r = solve();
+
+  // alimentación: 2J7 -> fusible -> contacto del R.PCE S11
+  setOn('ms_coPCE', r.k2);
+  // Z02 -> [sello del R.PCE S11 || contacto del K2B] -> bobina R.PCE S11 -> +48V
+  setOn('ms_ctPSello', r.k2);
+  setOn('ms_ctK2B', r.k2b);
+  setOn('ms_coK2B', r.k2b);
+  setW('ms_gK2Bin', r.k2b); setW('ms_gK2B0', r.k2b);
+  setW('ms_coS1', r.k2b); setW('ms_coS2', st.pulsoP === 'reponer');
+  setW('ms_gPS1', r.k2); setW('ms_gPS2', r.k2);
+  // la rama del K2B solo conduce mientras dura el pulso de prueba (abrir);
+  // después la corriente sigue por el sello del propio R.PCE S11
+  setW('ms_gPP0', r.k2);    // tramo comun: del nodo de entrada al del puente
+  setW('ms_gPP1', r.k2 && r.k2b); setW('ms_gPP2', r.k2 && r.k2b);
+  setW('ms_gPCEin', r.k2);
+  setOn('ms_ctPCEa', r.alim); setOn('ms_ctPCEb', r.alim);
+  setW('ms_g48a', true); setW('ms_g48b', true);
+  setW('ms_g0a', true);  setW('ms_g0b', true);
+  setW('ms_gPCE1', r.k2); setW('ms_gPCE2', r.k2);
+  setW('ms_g48c', r.alim); setW('ms_g0c', r.alim);
+  // los ruptores cortan sus dos contactos a la vez
+  // golpeado: el segundo ruptor del tramo 7/8. Hasta él llega tensión; de ahí en adelante, nada
+  ['a','b','c','d'].forEach(function(l){
+    for(var k=1;k<=4;k++) setOn('ms_RE'+l+k, !(st.ce && k===2 && (l==='a' || l==='b')));
+  });
+  ['A','B'].forEach(function(G){
+    for(var k=1;k<=5;k++) setW('ms_g'+G+k, r.alim && !(st.ce && k>=3));
+  });
+  ['C','D'].forEach(function(G){
+    for(var k=1;k<=4;k++) setW('ms_g'+G+k, r.bucle);
+  });
+  setW('ms_gRet1', r.bucle); setW('ms_gRet2', r.bucle);
+  setOn('ms_coCE', r.rce);
+  setOn('ms_coS1', false); setOn('ms_coS2', false);
+
+  // auxiliares del R.CE.S11 -> controles TK
+  setOn('ms_ctCEa', !r.rce);         // TK.CE.A : el corte está abierto
+  setOn('ms_ctCEc', r.rce);          // TK.CE.C : el corte está sano
+  setW('ms_gTKa', !r.rce); setW('ms_gTKc', r.rce);
+  setW('ms_gCom', true);
+
+  // mando del CEFS: autorretención por el contacto D1·D2 del propio K1
+  setOn('ms_ctSello', r.sello);      // sello del propio relé
+  // el comando es un PULSO: mientras dura, su bobina excita y su contacto conmuta
+  setOn('ms_ctK1B', st.pulso === 'cierre');   // el S4 cierra el K1B
+  setOn('ms_ctK1A', st.pulso !== 'abierto');  // el S3 abre el K1A
+  setOn('ms_coK1B', st.pulso === 'cierre');
+  setOn('ms_coK1A', st.pulso === 'abierto');
+  setW('ms_gK1Bin', st.pulso === 'cierre'); setW('ms_gK1B0', st.pulso === 'cierre');
+  setW('ms_gK1Ain', st.pulso === 'abierto'); setW('ms_gK1A0', st.pulso === 'abierto');
+  setW('ms_coS4', st.pulso === 'cierre'); setW('ms_coS3', st.pulso === 'abierto');
+  setOn('ms_coS4', false); setOn('ms_coS3', false);
+  // Módulo Interf. TT: mientras dura el pulso, su relé se energiza, el contacto
+  // conmuta y la corriente sale por su borne hacia la P41.
+  var act = { r4: st.pulso === 'cierre',  r3: st.pulso === 'abierto',
+              r2: st.pulsoP === 'reponer', r1: r.k2b };
+  [['r4','tc4','oA4'],['r3','tc3','oA3'],['r1','tc1','oA1']].forEach(function(q){
+    var on = act[q[0]];
+    setOn('ms_'+q[0], on);            // la bobina de +24V
+    setOn('ms_'+q[0]+'_ct', on);      // su contacto conmuta
+    setW('ms_'+q[1], on);             // la señal TC que llega del VXMAT
+    setW('ms_'+q[0]+'_in', on);       // el tramo hasta la bobina
+    setW('ms_'+q[2], on);             // la salida hacia la P41
+  });
+  // TC.PCE.C.S2: en reposo su contacto está CERRADO y da tensión a A2 -> Z02; el pulso lo abre
+  setOn('ms_r2', act.r2); setOn('ms_r2_ct', r.z02);
+  setW('ms_tc2', act.r2); setW('ms_r2_in', act.r2);
+  setW('ms_oA2', r.k2 && r.z02);    // corriente hacia la bobina del R.PCE S11
+  setW('ms_gM1', act.r4 || act.r3 || act.r1 || (r.k2 && r.z02));   // el común de -48V
+  setW('ms_gD16', true); setW('ms_g0Vout', true);
+  // el 0V entra por el K1A y avanza; el K1B abierto lo desvia por el D1·D2
+  setW('ms_gD16', true); setW('ms_g0Vout', true);
+  setW('ms_gCut2', true); setW('ms_gCut1', true);
+  setW('ms_gSel1', r.sello); setW('ms_gSel2', r.sello); setW('ms_gD14', r.rcefs);
+  setW('ms_gSelA', r.sello); setW('ms_gSelB', r.sello);
+  setW('ms_gPul1', false); setW('ms_gPul2', false);
+  setW('ms_gK1a', r.rcefs); setW('ms_gK1b', r.rcefs);
+  setOn('ms_coCEFS', r.rcefs);
+
+  // auxiliares del R.CEFS11 -> controles TK
+  setOn('ms_ctFSa', !r.rcefs); setOn('ms_ctFSc', r.rcefs);
+  setW('ms_gTKfa', !r.rcefs); setW('ms_gTKfc', r.rcefs);
+
+  // pilotos de entrada del MUX1
+  setOn('ms_tkCEa', !r.rce); setOn('ms_tkCEc', r.rce);
+  setOn('ms_tkFSa', !r.rcefs); setOn('ms_tkFSc', r.rcefs);
+
+  g('ms_estPCE').textContent = r.k2 ? 'R.PCE S11 energizado y sellado · D3·D2 y C3·C2 abiertos · cerrar con TC.PCE.C.S2'
+                                    : 'R.PCE S11 en reposo · D3·D2 y C3·C2 cerrados · bucle alimentado';
+  g('ms_estPCE').style.color = r.k2 ? '#E24B4A' : '#3E77E0';
+  g('ms_estFS').textContent = r.rcefs ? 'R.CEFS11 energizado · contacto enclavado'
+                                     : 'R.CEFS11 caído · contacto desenclavado';
+  g('ms_estFS').style.color = r.rcefs ? '#EF9F27' : 'var(--text-secondary)';
+
+  g('ms_tks').innerHTML =
+    'TK.CE.A.E7 &nbsp; <b>' + (!r.rce ? 'ACTIVO' : '—') + '</b><br>' +
+    'TK.CE.C.E8 &nbsp; <b>' + (r.rce ? 'ACTIVO' : '—') + '</b><br>' +
+    'TK.CEFS.A.E9 &nbsp; <b>' + (!r.rcefs ? 'ACTIVO' : '—') + '</b><br>' +
+    'TK.CEFS.C.E10 &nbsp; <b>' + (r.rcefs ? 'ACTIVO' : '—') + '</b>';
+
+  var m;
+  if(r.pce){
+    m = 'PRUEBA DEL BUCLE: el pulso TC.PCE.A.S1 excita el K2B y energiza el R.PCE S11, que queda retenido por su sello. '
+      + 'Al energizarse abre D3·D2 y C3·C2 del 2J7: los dos hilos quedan sin alimentación y el R.CE.S11 cae, igual que si '
+      + 'se operara un ruptor. El bucle sigue abierto hasta el pulso TC.PCE.C.S2, que corta la tensión del Z02, hace caer '
+      + 'el R.PCE S11 y cierra el bucle otra vez.';
+  } else if(!r.bucle){
+    m = 'RUPTOR GOLPEADO: corta sus dos contactos a la vez, se abre el bucle S11 y la bobina R.CE.S11 se '
+      + 'desenergiza. Al PCC sube TK.CE.A.E7 en vez de TK.CE.C.E8.';
+  } else {
+    m = 'Bucle S11 normal: el +48V y el 0V salen del 2J7 por sus fusibles y contactos, recorren los dos hilos '
+      + 'del túnel y mantienen energizado el R.CE.S11. Al PCC le llega TK.CE.C.E8.';
+  }
+  m += r.rcefs
+     ? ' El CEFS está armado: el pulso de cierre dejó el contacto 43·44 enclavado, así que el 0V del D16 sube al K1 y mantiene el R.CEFS11.'
+     : ' El CEFS está desarmado: sin el sello puesto, el 0V del D16 no encuentra camino al K1 aunque el borne siga con tensión.';
+  g('ms_status').textContent = m;
+  V2.pasos('ms_', PASOS, r, 2); chips(r);
+}
+
+g('ms_cbCE').onchange = function(){ st.ce = this.checked; render(); };
+function pulso(tipo){
+  st.pulso = tipo;
+  if(tipo === 'cierre') st.sello = true; else st.sello = false;
+  render();
+  setTimeout(function(){ st.pulso = null; render(); }, 1400);
+}
+g('ms_btnCierre').onclick = function(){ pulso('cierre'); };
+function pulsoP(tipo){
+  st.pulsoP = tipo;
+  if(tipo === 'prueba') st.k2 = true;    // A = abrir: el K2B energiza el K2 y queda sellado
+  else st.k2 = false;                     // C = cerrar: Z02 sin tensión, el K2 cae
+  render();
+  setTimeout(function(){ st.pulsoP = null; render(); }, 1400);
+}
+g('ms_btnPrueba').onclick = function(){ pulsoP('prueba'); };
+g('ms_btnReponer').onclick = function(){ pulsoP('reponer'); };
+g('ms_btnAbierto').onclick = function(){ pulso('abierto'); };
+g('ms_btnReset').onclick = function(){ V2.reponer('mod-l4cefs11', st, ST0, render); };
 render();
 })();
 
