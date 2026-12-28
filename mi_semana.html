@@ -1315,6 +1315,9 @@ function estadoNube(txt, clase){
   const e = document.getElementById('estadoNube');
   if(e){ e.textContent = txt; e.className = 'nube-estado' + (clase ? ' ' + clase : ''); }
 }
+// Firebase no acepta . # $ / [ ] en los nombres: "Mañana/Noche" viaja como "Mañana_Noche"
+function clavesANube(o){ const n={}; Object.keys(o||{}).forEach(k=>{ n[k.replace(/\//g,'_')]=o[k]; }); return n; }
+function clavesDeNube(o){ const n={}; Object.keys(o||{}).forEach(k=>{ n[k.replace(/_/g,'/')]=o[k]; }); return n; }
 function horaCorta(ms){ const d=new Date(ms); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
 function fechaHora(ms){ const d=new Date(ms); return d.getDate()+' '+MESES[d.getMonth()]+' '+horaCorta(ms); }
 function pintarEstadoNube(remotoTs){
@@ -1349,8 +1352,8 @@ async function nubeSubir(){
     }
     const ts = Date.now();
     const r = await fetch(FB_URL, {method:'PUT', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({tareas, turnos: turnosOverride, objetivos, bandeja, notas, horarios, actualizado: ts})});
-    if(!r.ok) throw new Error('subir');
+      body: JSON.stringify({tareas, turnos: turnosOverride, objetivos, bandeja, notas, horarios: clavesANube(horarios), actualizado: ts})});
+    if(!r.ok){ pintarEstadoNube(); avisar('La nube rechazó los datos (error '+r.status+'). Avísale a Claude.'); return; }
     localStorage.setItem(CLAVE_BASE, String(ts));
     localStorage.setItem('miSemanaTs', String(ts));
     localStorage.removeItem(CLAVE_PEND);
@@ -1377,7 +1380,7 @@ async function nubeDescargar(){
     objetivos = remoto.objetivos||[];
     bandeja = remoto.bandeja||[];
     notas = remoto.notas||{};
-    horarios = Object.assign({}, HORARIOS_BASE, remoto.horarios||{});
+    horarios = Object.assign({}, HORARIOS_BASE, clavesDeNube(remoto.horarios||{}));
     localStorage.setItem(CLAVE, JSON.stringify(tareas));
     localStorage.setItem(CLAVE_TURNOS, JSON.stringify(turnosOverride));
     localStorage.setItem(CLAVE_OBJ, JSON.stringify(objetivos));
