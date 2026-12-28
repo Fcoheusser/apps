@@ -503,6 +503,13 @@ main{max-width:1300px;margin:0 auto;padding:14px}
 .pl-ico{font-size:.9rem;width:20px;padding-top:4px;text-align:center;flex-shrink:0}
 .ph-gym.pl-chips{gap:5px}
 .ph-gym.pl-chips button{padding:5px 10px;font-size:.74rem}
+.acciones{flex-wrap:wrap}
+.acciones .btn-nube{background:rgba(61,139,255,.18);color:#cfe0ff}
+.nube-estado{font-size:.74rem;font-weight:700;margin-top:6px;color:var(--gris);text-align:right}
+.nube-estado:empty{display:none}
+.nube-estado.pend{color:#fbbf24}
+.nube-estado.aviso{color:#60a5fa}
+.nube-estado.ok{color:#4ade80}
 .ph-guardado{font-size:.7rem;color:var(--gris);text-transform:none;letter-spacing:0;font-weight:600}
 
 @media(max-width:900px){
@@ -527,12 +534,14 @@ main{max-width:1300px;margin:0 auto;padding:14px}
     </div>
     <div class="acciones">
       <button onclick="abrirStats()" title="Estadísticas">📊</button>
-      <button id="estadoNube" onclick="nubeCargar(true)" title="Estado de sincronización — toca para actualizar">☁️ ...</button>
-      <button onclick="exportar()" title="Respaldar datos">⬇ Respaldo</button>
-      <button onclick="document.getElementById('archivoImport').click()" title="Importar respaldo">⬆ Importar</button>
+      <button class="btn-nube" onclick="nubeSubir()" title="Mandar lo de este equipo a la nube">☁️⬆ Subir</button>
+      <button class="btn-nube" onclick="nubeDescargar()" title="Traer lo de la nube a este equipo">☁️⬇ Descargar</button>
+      <button onclick="exportar()" title="Guardar un archivo de respaldo">💾 Respaldo</button>
+      <button onclick="document.getElementById('archivoImport').click()" title="Cargar un archivo de respaldo">📂 Importar</button>
       <input type="file" id="archivoImport" accept=".json" style="display:none" onchange="importar(this)">
     </div>
   </div>
+  <div id="estadoNube" class="nube-estado"></div>
   <div class="nav-sem">
     <button onclick="cambiarSemana(-1)">◀</button>
     <span id="rangoSemana"></span>
@@ -1293,94 +1302,107 @@ function pintarFrase(){
 }
 // ===== fin saludo/frase =====
 
-// ===== SINCRONIZACIÓN FIREBASE =====
+// ===== SINCRONIZACIÓN FIREBASE (manual: botones Subir y Descargar) =====
+// Ya no se sube ni se descarga solo. Tú decides:
+//   ⬆ Subir     → manda lo de este equipo a la nube
+//   ⬇ Descargar → trae lo de la nube a este equipo
+// Antes de reemplazar algo más nuevo, la app pregunta.
 const FB_URL = 'https://mi-agenda-c50ad-default-rtdb.firebaseio.com/miSemana.json';
-let _fbTimer = null;
-let _fbSubiendo = false;
+const CLAVE_BASE = 'miSemanaBaseTs';   // versión de la nube con la que este equipo quedó igual (al subir o descargar)
+const CLAVE_PEND = 'miSemanaNubePend'; // este equipo tiene cambios sin subir
 
-function estadoNube(txt){
+function estadoNube(txt, clase){
   const e = document.getElementById('estadoNube');
-  if(e) e.textContent = txt;
-}
-
-function datosNube(){
-  const ts = parseInt(localStorage.getItem('miSemanaTs'))||Date.now();
-  return JSON.stringify({tareas, turnos: turnosOverride, objetivos, bandeja, notas, horarios, actualizado: ts});
+  if(e){ e.textContent = txt; e.className = 'nube-estado' + (clase ? ' ' + clase : ''); }
 }
 function horaCorta(ms){ const d=new Date(ms); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
-function marcarSubido(){
-  localStorage.setItem('miSemanaNubeOk', String(Date.now()));
-  localStorage.removeItem('miSemanaNubePend');
-  estadoNube('☁️ ✔ '+horaCorta(Date.now()));
+function fechaHora(ms){ const d=new Date(ms); return d.getDate()+' '+MESES[d.getMonth()]+' '+horaCorta(ms); }
+function pintarEstadoNube(remotoTs){
+  const base = parseInt(localStorage.getItem(CLAVE_BASE))||0;
+  if(remotoTs && remotoTs > base) estadoNube('☁️ Hay datos más nuevos en la nube: toca Descargar', 'aviso');
+  else if(localStorage.getItem(CLAVE_PEND)) estadoNube('● Cambios sin subir', 'pend');
+  else if(base) estadoNube('✔ Igual que la nube ('+fechaHora(base)+')', 'ok');
+  else estadoNube('');
 }
-let _fbPendiente = false;
-async function nubeSubirAhora(keepalive){
-  clearTimeout(_fbTimer);
-  _fbPendiente = false;
-  _fbSubiendo = true;
-  try{
-    const r = await fetch(FB_URL, {method:'PUT', headers:{'Content-Type':'application/json'}, body: datosNube(), keepalive: !!keepalive});
-    if(r.ok) marcarSubido(); else { localStorage.setItem('miSemanaNubePend','1'); estadoNube('☁️ ⚠ sin subir'); }
-  }catch(e){
-    localStorage.setItem('miSemanaNubePend','1');
-    estadoNube('📴 sin subir');
-  }
-  _fbSubiendo = false;
-}
+
+// cada cambio solo queda marcado como "sin subir" (ya no sube solo)
 function nubeGuardar(){
-  clearTimeout(_fbTimer);
-  _fbPendiente = true;
-  localStorage.setItem('miSemanaNubePend','1'); // por si se cierra la app antes de subir
-  estadoNube('☁️ ⏳');
-  _fbTimer = setTimeout(()=>nubeSubirAhora(false), 800);
+  localStorage.setItem(CLAVE_PEND, '1');
+  pintarEstadoNube();
 }
 
-async function nubeCargar(manual){
-  if(_fbSubiendo) return;
-  estadoNube('☁️ ⏳');
+async function leerNube(){
+  const r = await fetch(FB_URL, {cache:'no-store'});
+  if(!r.ok) throw new Error('nube');
+  return (await r.json()) || {};
+}
+
+async function nubeSubir(){
+  estadoNube('⏳ Subiendo…');
   try{
-    const r = await fetch(FB_URL);
-    if(!r.ok) throw new Error();
-    const remoto = await r.json();
-    const localTs = parseInt(localStorage.getItem('miSemanaTs'))||0;
-    if(remoto && remoto.actualizado && remoto.actualizado > localTs){
-      tareas = remoto.tareas||[];
-      tareas.forEach(t=>{ if(t.repetir===true) t.repetir='sem'; if(!t.repetir) t.repetir='no'; });
-      turnosOverride = remoto.turnos||{};
-      objetivos = remoto.objetivos||[];
-      bandeja = remoto.bandeja||[];
-      if(remoto.notas){ notas = remoto.notas; localStorage.setItem(CLAVE_NOTAS, JSON.stringify(notas)); }
-      if(remoto.horarios){ horarios = Object.assign({}, HORARIOS_BASE, remoto.horarios); localStorage.setItem(CLAVE_HORARIOS, JSON.stringify(horarios)); }
-      localStorage.setItem(CLAVE, JSON.stringify(tareas));
-      localStorage.setItem(CLAVE_TURNOS, JSON.stringify(turnosOverride));
-      localStorage.setItem(CLAVE_OBJ, JSON.stringify(objetivos));
-      localStorage.setItem(CLAVE_BANDEJA, JSON.stringify(bandeja));
-      localStorage.setItem('miSemanaTs', String(remoto.actualizado));
-      render(); renderObjetivos(); renderBandeja();
-      if(enEnfoque) renderEnfoque();
-      marcarSubido();
-      if(manual) avisar('Datos actualizados desde la nube ✔');
-    } else if(localTs > 0 && (!remoto || !remoto.actualizado || remoto.actualizado < localTs)){
-      nubeSubirAhora(false);
-    } else {
-      localStorage.removeItem('miSemanaNubePend');
-      const ok = parseInt(localStorage.getItem('miSemanaNubeOk'))||0;
-      estadoNube('☁️ ✔'+(ok?' '+horaCorta(ok):''));
-      if(manual) avisar('Ya estabas al día ✔');
+    const remoto = await leerNube();
+    const base = parseInt(localStorage.getItem(CLAVE_BASE))||0;
+    // si la nube cambió desde la última vez que este equipo subió o descargó, preguntar
+    if(remoto.actualizado && remoto.actualizado > base){
+      const ok = confirm(`⚠ Cuidado\n\nEn la nube hay datos guardados el ${fechaHora(remoto.actualizado)} que este equipo no tiene.\n\nSi subes, se REEMPLAZAN por lo de este equipo y se pierden.\n\nSi esos datos son de otro equipo (por ejemplo el celular), toca Cancelar y usa Descargar.\n\n¿Subir igual y reemplazar la nube?`);
+      if(!ok){ pintarEstadoNube(remoto.actualizado); return; }
     }
+    const ts = Date.now();
+    const r = await fetch(FB_URL, {method:'PUT', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({tareas, turnos: turnosOverride, objetivos, bandeja, notas, horarios, actualizado: ts})});
+    if(!r.ok) throw new Error('subir');
+    localStorage.setItem(CLAVE_BASE, String(ts));
+    localStorage.setItem('miSemanaTs', String(ts));
+    localStorage.removeItem(CLAVE_PEND);
+    pintarEstadoNube();
+    avisar('⬆ Subido a la nube ✔');
   }catch(e){
-    estadoNube('📴 local');
-    if(manual) avisar('Sin conexión — trabajando local');
+    pintarEstadoNube();
+    avisar('No se pudo subir: revisa tu internet');
   }
 }
 
-// al volver a la app (cambio de pestaña o desbloquear el celular), revisar la nube
-document.addEventListener('visibilitychange', ()=>{
-  if(document.visibilityState==='visible') nubeCargar(false);
-  else if(_fbPendiente) nubeSubirAhora(true); // al salir de la app, subir altiro lo pendiente
-});
-window.addEventListener('pagehide', ()=>{ if(_fbPendiente) nubeSubirAhora(true); });
-window.addEventListener('online', ()=>{ if(localStorage.getItem('miSemanaNubePend')) nubeSubirAhora(false); });
+async function nubeDescargar(){
+  estadoNube('⏳ Descargando…');
+  try{
+    const remoto = await leerNube();
+    if(!remoto.actualizado){ pintarEstadoNube(); avisar('La nube está vacía: no hay nada que descargar'); return; }
+    if(localStorage.getItem(CLAVE_PEND)){
+      const ok = confirm(`⚠ Cuidado\n\nEste equipo tiene cambios que NO has subido.\n\nSi descargas, se REEMPLAZAN por lo de la nube (guardado el ${fechaHora(remoto.actualizado)}) y se pierden.\n\nSi lo de este equipo es lo más nuevo, toca Cancelar y usa Subir.\n\n¿Descargar igual?`);
+      if(!ok){ pintarEstadoNube(remoto.actualizado); return; }
+    }
+    tareas = remoto.tareas||[];
+    tareas.forEach(t=>{ if(t.repetir===true) t.repetir='sem'; if(!t.repetir) t.repetir='no'; });
+    turnosOverride = remoto.turnos||{};
+    objetivos = remoto.objetivos||[];
+    bandeja = remoto.bandeja||[];
+    notas = remoto.notas||{};
+    horarios = Object.assign({}, HORARIOS_BASE, remoto.horarios||{});
+    localStorage.setItem(CLAVE, JSON.stringify(tareas));
+    localStorage.setItem(CLAVE_TURNOS, JSON.stringify(turnosOverride));
+    localStorage.setItem(CLAVE_OBJ, JSON.stringify(objetivos));
+    localStorage.setItem(CLAVE_BANDEJA, JSON.stringify(bandeja));
+    localStorage.setItem(CLAVE_NOTAS, JSON.stringify(notas));
+    localStorage.setItem(CLAVE_HORARIOS, JSON.stringify(horarios));
+    localStorage.setItem('miSemanaTs', String(remoto.actualizado));
+    localStorage.setItem(CLAVE_BASE, String(remoto.actualizado));
+    localStorage.removeItem(CLAVE_PEND);
+    render(); renderObjetivos(); renderBandeja();
+    if(enEnfoque) renderEnfoque();
+    pintarEstadoNube();
+    avisar('⬇ Descargado de la nube ✔');
+  }catch(e){
+    pintarEstadoNube();
+    avisar('No se pudo descargar: revisa tu internet');
+  }
+}
+
+// solo MIRA la nube (no cambia nada) para avisarte si hay algo más nuevo
+async function nubeRevisar(){
+  try{ const remoto = await leerNube(); pintarEstadoNube(remoto.actualizado); }
+  catch(e){ pintarEstadoNube(); }
+}
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible') nubeRevisar(); });
 // ===== fin firebase =====
 
 
@@ -2253,7 +2275,7 @@ pintarFrase();
 render();
 renderObjetivos();
 renderBandeja();
-nubeCargar(false);
+nubeRevisar();
 // app instalable: guarda una copia para abrir sin internet (solo afecta a esta agenda)
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){
   navigator.serviceWorker.register('sw_mi_semana.js', {scope:'./mi_semana'}).catch(()=>{});
