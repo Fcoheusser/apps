@@ -2002,14 +2002,19 @@ const AREAS_RES = [
   {flag:'rutinaClub', nombre:'🌿 Club del Sur',   color:'#22c55e'},
   {flag:'rutinaDrop', nombre:'🛒 Dropshipping',   color:'#f97316'}
 ];
-// músculos que no has trabajado esta semana (y hace cuánto fue la última vez)
-function alertaMusculos(lun, fin){
+// lo que debes cumplir cada semana en un área, y hace cuánto lo hiciste por última vez
+const REQUISITOS_SEMANA = {
+  rutinaGym:  {lista: ()=>RUTINAS_GYM.filter(r=>!/cardio/i.test(r)), ok:'✔ Trabajaste todos los músculos esta semana'},
+  rutinaClub: {lista: ()=>TAREAS_CLUB.filter(r=>!/reparto propio/i.test(r)), ok:'✔ Cumpliste todo el Club del Sur esta semana'}
+};
+function alertaSemana(flag, lun, fin){
+  const req = REQUISITOS_SEMANA[flag]; if(!req) return '';
   const hoy = hoyStr();
   const desde = fmtFecha(lun), hasta = fmtFecha(fin);
   const tope = hasta < hoy ? hasta : hoy; // no mirar el futuro
   const faltan = [];
-  RUTINAS_GYM.filter(r=>!/cardio/i.test(r)).forEach(r=>{
-    const hechas = tareas.filter(t=>t.rutinaGym && t.texto===r && t.lista && t.fecha<=tope).map(t=>t.fecha).sort();
+  req.lista().forEach(r=>{
+    const hechas = tareas.filter(t=>t[flag] && t.texto===r && t.lista && t.fecha<=tope).map(t=>t.fecha).sort();
     const ultima = hechas[hechas.length-1];
     if(ultima && ultima>=desde) return; // ya lo hiciste esta semana
     let cuando = 'sin registro';
@@ -2019,7 +2024,7 @@ function alertaMusculos(lun, fin){
     }
     faltan.push(`<span class="rs-falta">${r} <em>${cuando}</em></span>`);
   });
-  if(!faltan.length) return `<div class="rs-ok">✔ Trabajaste todos los músculos esta semana</div>`;
+  if(!faltan.length) return `<div class="rs-ok">${req.ok}</div>`;
   return `<div class="rs-alerta"><div class="rs-alerta-t">⚠ Te falta esta semana:</div><div class="rs-chips">${faltan.join('')}</div></div>`;
 }
 
@@ -2053,7 +2058,7 @@ function renderResumenSemana(){
       <div class="rs-barra"><div style="width:${pct}%;background:${a.color}"></div></div>
       ${detalle?`<div class="rs-chips">${detalle}</div>`:''}
       ${falladas?`<div class="rs-mal">✖ ${falladas} ${falladas===1?'quedó':'quedaron'} sin hacer</div>`:''}
-      ${a.flag==='rutinaGym'?alertaMusculos(lun, fin):''}
+      ${alertaSemana(a.flag, lun, fin)}
     </div>`;
   });
   cont.innerHTML = h;
