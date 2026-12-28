@@ -1,0 +1,17 @@
+{
+  "name": "Mi Semana",
+  "short_name": "Mi Semana",
+  "description": "Agenda personal: turnos, gym, Club del Sur y dropshipping",
+  "lang": "es",
+  "start_url": "./mi_semana.html",
+  "scope": "./mi_semana",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101114",
+  "theme_color": "#101114",
+  "icons": [
+    { "src": "iconos/mi_semana_192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "iconos/mi_semana_512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "iconos/mi_semana_maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

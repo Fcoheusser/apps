@@ -3,6 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- para instalarla como app en el celular -->
+<link rel="manifest" href="mi_semana.webmanifest">
+<meta name="theme-color" content="#101114">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mi Semana">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="iconos/mi_semana_apple.png">
+<link rel="icon" type="image/png" sizes="192x192" href="iconos/mi_semana_192.png">
 <title>Mi Semana</title>
 <style>
 :root{
@@ -153,8 +162,10 @@ main{max-width:1300px;margin:0 auto;padding:14px}
 .prog-num{font-size:.72rem;font-weight:800;color:var(--gris);min-width:32px;text-align:right}
 .tarea.prio{box-shadow:inset 0 0 0 1.5px rgba(246,162,36,.5)}
 .tarea.prio .t-texto::before{content:'⭐ ';font-size:.8rem}
-.tarea.lista{opacity:.5}
-.tarea.lista .t-texto{text-decoration:line-through}
+.tarea.lista{background:rgba(34,197,94,.16)}
+.tarea.lista .t-texto{color:#86efac;font-weight:600}
+.tarea.nohecha{opacity:.45}
+.tarea.nohecha .t-texto{text-decoration:line-through;text-decoration-color:#f87171}
 .tarea input[type=checkbox]{margin-top:2px;margin-left:6px;accent-color:var(--azul);cursor:pointer;width:16px;height:16px}
 .tarea{transition:opacity .25s ease, transform .15s ease}
 .tarea:active{transform:scale(.98)}
@@ -198,8 +209,10 @@ main{max-width:1300px;margin:0 auto;padding:14px}
 .enf-vacio{color:#6b6f78;font-size:.84rem;text-align:center;padding:8px 0}
 .enf-tarea{display:flex;align-items:center;gap:10px;background:var(--gris-claro);border-radius:12px;padding:11px 12px;margin-bottom:7px;font-size:.9rem}
 .enf-tarea input{accent-color:var(--azul);width:18px;height:18px;cursor:pointer;flex-shrink:0}
-.enf-tarea.lista{opacity:.5}
-.enf-tarea.lista .et-txt{text-decoration:line-through}
+.enf-tarea.lista{background:rgba(34,197,94,.16)}
+.enf-tarea.lista .et-txt{color:#86efac;font-weight:600}
+.enf-tarea.nohecha{opacity:.45}
+.enf-tarea.nohecha .et-txt{text-decoration:line-through;text-decoration-color:#f87171}
 .et-txt{flex:1;font-weight:500}
 .et-cat{font-size:.7rem;color:var(--gris);font-weight:700}
 .et-hora{font-size:.74rem;font-weight:700;color:var(--azul)}
@@ -366,10 +379,141 @@ main{max-width:1300px;margin:0 auto;padding:14px}
 .hist-vacio{color:#6b6f78;font-size:.82rem;text-align:center;margin:14px 0}
 .modal-scroll{max-height:60vh;overflow-y:auto}
 
+/* Panel HOY (grande, arriba de todo) */
+#panelHoy{
+  background:linear-gradient(160deg,#2f3545 0%,#23262f 100%);
+  border-radius:22px;padding:18px 16px 16px;margin-bottom:14px;
+  box-shadow:0 10px 32px rgba(61,139,255,.18), 0 0 0 1.5px rgba(61,139,255,.45);
+  animation:subir .4s ease backwards;
+}
+.ph-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ph-nav{display:flex;gap:6px}
+.ph-nav button{background:rgba(255,255,255,.08);border:none;color:var(--tinta);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:.9rem;font-weight:700}
+.ph-nav .ph-volver{width:auto;padding:0 12px;border-radius:999px;background:var(--azul);font-size:.78rem}
+.ph-etq{font-size:.72rem;font-weight:800;letter-spacing:1.5px;color:#9ec5ff;text-transform:uppercase}
+.ph-fecha{font-family:'Fraunces',Georgia,serif;font-size:2.6rem;font-weight:600;line-height:1;margin-top:2px;
+  background:linear-gradient(120deg,#fff,#9ec5ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ph-turno-linea{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.ph-turno{padding:8px 20px;border-radius:999px;font-size:1.05rem;font-weight:800;color:#fff;border:none;cursor:pointer}
+.ph-sug{font-size:.84rem;color:#aab4c5}
+.ph-sec{margin-top:16px}
+.ph-sec h3{font-size:.78rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--gris);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.ph-sec h3 button{background:none;border:none;color:var(--azul);font-size:.74rem;font-weight:700;cursor:pointer;text-transform:none;letter-spacing:0}
+.ph-bloque{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:12px;margin-bottom:6px;font-size:.88rem;background:rgba(255,255,255,.05)}
+.ph-bloque .ph-h{font-weight:800;min-width:96px;font-variant-numeric:tabular-nums}
+.ph-bloque.ocupado{color:#aab4c5}
+.ph-bloque.libre{background:rgba(46,175,111,.15);box-shadow:inset 3px 0 0 var(--verde)}
+.ph-bloque.libre .ph-h{color:#5fd99a}
+.ph-bloque .ph-det{flex:1;min-width:0}
+.ph-bloque .ph-mini{font-size:.76rem;color:#cfd3da;margin-top:3px}
+.ph-gym{display:flex;flex-wrap:wrap;gap:7px}
+.ph-gym button{background:transparent;border:1.5px dashed rgba(255,255,255,.22);color:#a3a8b2;padding:9px 13px;border-radius:999px;cursor:pointer;font-size:.86rem;font-weight:600}
+.ph-gym button.sel{background:#9333ea;border:1.5px solid #c084fc;color:#fff;font-weight:800;box-shadow:0 3px 12px rgba(147,51,234,.45)}
+.ph-gym button.ok::before{content:'✔ '}
+.ph-gym button.ph-mas{border-style:solid;padding:9px 14px;color:var(--azul);font-weight:800}
+.ph-club button.sel{background:#16a34a;border-color:#4ade80;box-shadow:0 3px 12px rgba(22,163,74,.45)}
+.ph-drop button.sel{background:#ea580c;border-color:#fb923c;box-shadow:0 3px 12px rgba(234,88,12,.45)}
+.ph-gym.pasado button:not(.sel){opacity:.4}
+.tarea.cat-drop::before{background:#f97316}
+.ph-tarea{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border-radius:12px;padding:11px 12px;margin-bottom:6px;font-size:.95rem}
+.ph-tarea input{accent-color:var(--azul);width:20px;height:20px;cursor:pointer;flex-shrink:0}
+.ph-tarea{border-left:4px solid var(--gris)}
+.ph-tarea.cat-dispensario{border-left-color:var(--verde)}
+.ph-tarea.cat-casa{border-left-color:var(--ambar)}
+.ph-tarea.cat-personal{border-left-color:var(--cielo)}
+.ph-tarea.cat-ejercicio{border-left-color:#a855f7}
+.ph-tarea.cat-tomas{border-left-color:#38bdf8}
+.ph-tarea.cat-enzo{border-left-color:#34d399}
+.ph-tarea.cat-drop{border-left-color:#f97316}
+.ph-tarea.lista{background:rgba(34,197,94,.18)}
+.ph-tarea.lista .ph-tx{color:#86efac;font-weight:700}
+.ph-tarea.lista .ph-tx::after{content:'✔ hecha';font-size:.72rem;color:#4ade80;margin-left:8px}
+.ph-tarea.nohecha{opacity:.45}
+.ph-tarea.nohecha .ph-tx{text-decoration:line-through;text-decoration-color:#f87171}
+.ph-tarea.nohecha .ph-tx::after{content:'no se hizo';font-size:.72rem;color:#f87171;text-decoration:none;display:inline-block;margin-left:8px}
+.ph-tx{flex:1;font-weight:500;min-width:0;word-wrap:break-word}
+.ph-hr{font-size:.76rem;font-weight:700;color:var(--azul)}
+.ph-add{display:flex;gap:6px;margin-top:4px}
+.ph-add input{flex:1;min-width:0;padding:11px 12px;border:none;border-radius:12px;background:rgba(255,255,255,.08);color:var(--tinta);font-size:.92rem}
+.ph-add input[type=time]{flex:0 0 96px}
+.ph-add button{background:var(--azul);color:#fff;border:none;border-radius:12px;padding:0 16px;font-size:1.2rem;font-weight:700;cursor:pointer}
+#notaHoy{width:100%;min-height:96px;resize:vertical;padding:12px;border:none;border-radius:12px;background:rgba(255,255,255,.08);color:var(--tinta);font-size:.92rem;line-height:1.45;font-family:inherit}
+.ph-vacio{color:#7b808a;font-size:.84rem;text-align:center;padding:10px 0}
+#panelResumen{background:var(--tarjeta);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.rs-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.rs-head h3{font-family:'Fraunces',Georgia,serif;font-size:1.1rem;font-weight:600}
+.rs-head span{font-size:.76rem;color:var(--gris);font-weight:600}
+.rs-area{padding:10px 0;border-top:1px solid var(--linea)}
+.rs-fila{display:flex;justify-content:space-between;align-items:center;font-size:.9rem}
+.rs-fila span{font-size:.78rem;color:var(--gris);font-weight:700}
+.rs-dias{display:flex;gap:6px;margin:8px 0}
+.rs-dia{flex:1;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:800;color:#6b6f78;background:rgba(255,255,255,.04)}
+.rs-dia.ok{background:var(--c);color:#fff}
+.rs-dia.pend{box-shadow:inset 0 0 0 1.5px var(--c);color:var(--tinta)}
+.rs-dia.mal{background:rgba(248,113,113,.18);color:#f87171;text-decoration:line-through}
+.rs-dia.hoy{outline:2px solid #fff;outline-offset:1px}
+.rs-barra{height:6px;background:var(--gris-claro);border-radius:99px;overflow:hidden}
+.rs-barra div{height:100%;border-radius:99px;transition:width .3s}
+.rs-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.rs-chip{font-size:.72rem;background:rgba(255,255,255,.07);padding:3px 9px;border-radius:999px;font-weight:600}
+.rs-alerta{margin-top:8px;background:rgba(245,158,11,.1);border-radius:10px;padding:8px 10px}
+.rs-alerta-t{font-size:.76rem;font-weight:800;color:#fbbf24;margin-bottom:2px}
+.rs-falta{font-size:.74rem;background:rgba(245,158,11,.16);color:#fde68a;padding:3px 9px;border-radius:999px;font-weight:700}
+.rs-falta em{font-style:normal;font-weight:600;opacity:.75;margin-left:3px}
+.rs-ok{font-size:.76rem;color:#4ade80;font-weight:700;margin-top:6px}
+.rs-mal{font-size:.74rem;color:#f87171;font-weight:700;margin-top:6px}
+.ph-quitar{background:none;border:none;color:#7b808a;font-size:.95rem;cursor:pointer;padding:2px 6px;border-radius:8px;flex-shrink:0}
+.ph-quitar:hover{color:#f87171;background:rgba(248,113,113,.12)}
+.ph-sec .ph-tarea + .ph-gym{margin-top:2px}
+.ph-nota{display:flex;align-items:flex-start;gap:8px;background:rgba(255,255,255,.06);border-left:4px solid var(--azul);border-radius:12px;padding:10px 12px;margin-bottom:6px;font-size:.92rem}
+.ph-nota-tx{flex:1;min-width:0;word-wrap:break-word;white-space:pre-wrap;cursor:pointer;line-height:1.4}
+.ph-tit{display:flex;align-items:center;gap:8px}
+.ph-sec h3 .ph-mas-t{width:26px;height:26px;border-radius:50%;border:none;background:var(--azul);color:#fff;font-size:1rem;font-weight:800;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.ph-barra-dia{display:flex;height:40px;border-radius:10px;overflow:hidden;margin-top:12px;gap:2px}
+.pb-seg{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;white-space:nowrap;overflow:hidden;min-width:0;line-height:1.15}
+.pb-nom{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;opacity:.9}
+.pb-hor{font-size:.78rem;font-weight:800;font-variant-numeric:tabular-nums}
+.pb-libre{background:rgba(34,197,94,.2);box-shadow:inset 0 0 0 2px #22c55e;color:#86efac;border-radius:8px}
+.pl-item i.pb-libre{box-shadow:inset 0 0 0 1.5px #22c55e}
+.pb-trasl{background:#475569}
+.pb-dormir{background:#312e81}
+.ph-libres{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;font-size:.8rem;color:#cfd3da;margin-top:8px}
+.pl-item{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.pl-item i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.pl-item b{font-variant-numeric:tabular-nums}
+.pl-libre{color:#5fd99a;font-weight:600}
+.ph-edit-h{margin-left:auto;background:none;border:none;color:var(--gris);font-size:.9rem;cursor:pointer;padding:2px 6px;border-radius:8px}
+.ph-edit-h:hover{color:var(--tinta);background:rgba(255,255,255,.08)}
+.ph-nav .ph-plan{background:rgba(255,255,255,.1)}
+#vistaPlan{animation:fadeIn .3s ease}
+.pl-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.pl-volver{background:var(--azul);color:#fff;border:none;border-radius:999px;padding:8px 14px;font-weight:700;font-size:.85rem;cursor:pointer}
+.pl-sem{text-align:center;font-size:.92rem}
+.pl-cual{font-size:.68rem;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#9ec5ff}
+.pl-ayuda{font-size:.78rem;color:var(--gris);text-align:center;margin:4px 0 12px}
+.pl-dia{background:var(--tarjeta);border-radius:16px;padding:12px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.pl-dia.hoy{box-shadow:0 0 0 2px var(--azul)}
+.pl-dia.pasado{opacity:.55}
+.pl-dia-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.pl-fecha{font-size:.8rem;font-weight:800;text-transform:uppercase;color:var(--gris);min-width:52px}
+.pl-fecha b{font-size:1.05rem;color:var(--tinta)}
+.pl-turno{font-size:.7rem;font-weight:800;color:#fff;padding:3px 10px;border-radius:999px}
+.pl-libre{font-size:.72rem;color:#86efac;font-weight:600}
+.pl-fila{display:flex;align-items:flex-start;gap:6px;margin-top:5px}
+.pl-ico{font-size:.9rem;width:20px;padding-top:4px;text-align:center;flex-shrink:0}
+.ph-gym.pl-chips{gap:5px}
+.ph-gym.pl-chips button{padding:5px 10px;font-size:.74rem}
+.ph-guardado{font-size:.7rem;color:var(--gris);text-transform:none;letter-spacing:0;font-weight:600}
+
 @media(max-width:900px){
   .grilla{grid-template-columns:1fr}
   .dia{min-height:auto}
   header h1{font-size:1.5rem}
+  header{position:static;padding:12px 14px 8px}
+  .nav-sem{flex-wrap:wrap;gap:6px}
+  #rangoSemana{min-width:0;font-size:.85rem}
+  .nav-sem button{padding:7px 12px}
+  .frase-dia{display:none}
 }
 </style>
 </head>
@@ -402,7 +546,10 @@ main{max-width:1300px;margin:0 auto;padding:14px}
 
 <main>
   <section id="vistaEnfoque" style="display:none"></section>
+  <section id="vistaPlan" style="display:none"></section>
   <div id="vistaNormal">
+  <section id="panelHoy"></section>
+  <section id="panelResumen"></section>
   <section class="panel-obj">
     <div class="obj-head">
       <h2>🎯 Objetivos<span class="racha" id="rachaBadge" style="display:none"></span></h2>
@@ -738,6 +885,7 @@ function render(){
   const g = document.getElementById('grilla');
   if(vistaMes){ g.classList.add('modo-mes'); renderMes(); }
   else { g.classList.remove('modo-mes'); renderSemana(); }
+  if(typeof renderHoy==='function') renderHoy();
 }
 
 const NOMBRE_MES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
@@ -826,7 +974,7 @@ function renderSemana(){
       const done = estaLista(t, fs);
       if(done) hechas++; else pend++;
       const el = document.createElement('div');
-      el.className = `tarea cat-${t.cat}` + (done?' lista':'') + (t.prio?' prio':'');
+      el.className = `tarea cat-${t.cat}` + (done?' lista':'') + (!done && fs<hoy?' nohecha':'') + (t.prio?' prio':'');
       el.innerHTML = `
         <input type="checkbox" ${done?'checked':''} onchange="toggle('${t.id}','${fs}')">
         <div class="t-cuerpo">
@@ -1056,7 +1204,7 @@ function borrarTarea(){
 }
 
 function exportar(){
-  const datos = {tareas, turnos: turnosOverride, objetivos, bandeja};
+  const datos = {tareas, turnos: turnosOverride, objetivos, bandeja, notas, horarios};
   const blob = new Blob([JSON.stringify(datos,null,2)],{type:'application/json'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -1078,6 +1226,8 @@ function importar(input){
         turnosOverride = datos.turnos||{};
         objetivos = datos.objetivos||[];
         bandeja = datos.bandeja||[];
+        if(datos.notas){ notas = datos.notas; guardarNotas(); }
+        if(datos.horarios){ horarios = Object.assign({}, HORARIOS_BASE, datos.horarios); guardarHorarios(); }
         guardarTurnos(); guardarObj(); guardarBandeja(); renderObjetivos(); renderBandeja();
       }
       guardar(); render();
@@ -1153,24 +1303,36 @@ function estadoNube(txt){
   if(e) e.textContent = txt;
 }
 
+function datosNube(){
+  const ts = parseInt(localStorage.getItem('miSemanaTs'))||Date.now();
+  return JSON.stringify({tareas, turnos: turnosOverride, objetivos, bandeja, notas, horarios, actualizado: ts});
+}
+function horaCorta(ms){ const d=new Date(ms); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
+function marcarSubido(){
+  localStorage.setItem('miSemanaNubeOk', String(Date.now()));
+  localStorage.removeItem('miSemanaNubePend');
+  estadoNube('☁️ ✔ '+horaCorta(Date.now()));
+}
+let _fbPendiente = false;
+async function nubeSubirAhora(keepalive){
+  clearTimeout(_fbTimer);
+  _fbPendiente = false;
+  _fbSubiendo = true;
+  try{
+    const r = await fetch(FB_URL, {method:'PUT', headers:{'Content-Type':'application/json'}, body: datosNube(), keepalive: !!keepalive});
+    if(r.ok) marcarSubido(); else { localStorage.setItem('miSemanaNubePend','1'); estadoNube('☁️ ⚠ sin subir'); }
+  }catch(e){
+    localStorage.setItem('miSemanaNubePend','1');
+    estadoNube('📴 sin subir');
+  }
+  _fbSubiendo = false;
+}
 function nubeGuardar(){
   clearTimeout(_fbTimer);
+  _fbPendiente = true;
+  localStorage.setItem('miSemanaNubePend','1'); // por si se cierra la app antes de subir
   estadoNube('☁️ ⏳');
-  _fbTimer = setTimeout(async ()=>{
-    _fbSubiendo = true;
-    try{
-      const ts = parseInt(localStorage.getItem('miSemanaTs'))||Date.now();
-      const r = await fetch(FB_URL, {
-        method:'PUT',
-        headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({tareas, turnos: turnosOverride, objetivos, bandeja, actualizado: ts})
-      });
-      estadoNube(r.ok ? '☁️ ✔' : '☁️ ⚠');
-    }catch(e){
-      estadoNube('📴 local');
-    }
-    _fbSubiendo = false;
-  }, 800);
+  _fbTimer = setTimeout(()=>nubeSubirAhora(false), 800);
 }
 
 async function nubeCargar(manual){
@@ -1187,6 +1349,8 @@ async function nubeCargar(manual){
       turnosOverride = remoto.turnos||{};
       objetivos = remoto.objetivos||[];
       bandeja = remoto.bandeja||[];
+      if(remoto.notas){ notas = remoto.notas; localStorage.setItem(CLAVE_NOTAS, JSON.stringify(notas)); }
+      if(remoto.horarios){ horarios = Object.assign({}, HORARIOS_BASE, remoto.horarios); localStorage.setItem(CLAVE_HORARIOS, JSON.stringify(horarios)); }
       localStorage.setItem(CLAVE, JSON.stringify(tareas));
       localStorage.setItem(CLAVE_TURNOS, JSON.stringify(turnosOverride));
       localStorage.setItem(CLAVE_OBJ, JSON.stringify(objetivos));
@@ -1194,12 +1358,14 @@ async function nubeCargar(manual){
       localStorage.setItem('miSemanaTs', String(remoto.actualizado));
       render(); renderObjetivos(); renderBandeja();
       if(enEnfoque) renderEnfoque();
-      estadoNube('☁️ ✔');
+      marcarSubido();
       if(manual) avisar('Datos actualizados desde la nube ✔');
     } else if(localTs > 0 && (!remoto || !remoto.actualizado || remoto.actualizado < localTs)){
-      nubeGuardar();
+      nubeSubirAhora(false);
     } else {
-      estadoNube('☁️ ✔');
+      localStorage.removeItem('miSemanaNubePend');
+      const ok = parseInt(localStorage.getItem('miSemanaNubeOk'))||0;
+      estadoNube('☁️ ✔'+(ok?' '+horaCorta(ok):''));
       if(manual) avisar('Ya estabas al día ✔');
     }
   }catch(e){
@@ -1211,7 +1377,10 @@ async function nubeCargar(manual){
 // al volver a la app (cambio de pestaña o desbloquear el celular), revisar la nube
 document.addEventListener('visibilitychange', ()=>{
   if(document.visibilityState==='visible') nubeCargar(false);
+  else if(_fbPendiente) nubeSubirAhora(true); // al salir de la app, subir altiro lo pendiente
 });
+window.addEventListener('pagehide', ()=>{ if(_fbPendiente) nubeSubirAhora(true); });
+window.addEventListener('online', ()=>{ if(localStorage.getItem('miSemanaNubePend')) nubeSubirAhora(false); });
 // ===== fin firebase =====
 
 
@@ -1333,7 +1502,7 @@ function renderEnfoque(){
 function filaEnf(t, fs){
   const done = estaLista(t, fs);
   const emojiCat = {dispensario:'🌿',casa:'🏠',personal:'⭐',ejercicio:'💪',tomas:'🧒🏼',enzo:'👶🏼'}[t.cat]||'';
-  return `<div class="enf-tarea${done?' lista':''}">
+  return `<div class="enf-tarea${done?' lista':''}${!done && fs<hoyStr()?' nohecha':''}">
     <input type="checkbox" ${done?'checked':''} onchange="toggleEnf('${t.id}','${fs}')">
     <span class="et-txt">${escapar(t.texto)}</span>
     ${t.hora?`<span class="et-hora">${t.hora}</span>`:`<span class="et-cat">${emojiCat}</span>`}
@@ -1687,17 +1856,402 @@ let _rsz;
 window.addEventListener('resize', ()=>{ clearTimeout(_rsz); _rsz = setTimeout(render, 200); });
 
 pintarSaludo();
+// ===== PANEL HOY =====
+const CLAVE_NOTAS = 'miSemanaNotas';
+let notas = (()=>{ try{ return JSON.parse(localStorage.getItem(CLAVE_NOTAS))||{}; }catch(e){ return {}; } })();
+function guardarNotas(){ localStorage.setItem(CLAVE_NOTAS, JSON.stringify(notas)); marcaLocal(); nubeGuardar(); }
+
+// Horario de cada turno: bloques "HH:MM-HH:MM Texto" separados por ";". Se puede editar desde el panel.
+const CLAVE_HORARIOS = 'miSemanaHorarios';
+const HORARIOS_BASE = {
+  'Tarde':'13:00-14:00 Traslado; 14:00-22:00 Turno',
+  'Mañana':'07:00-08:00 Traslado; 08:00-14:00 Turno',
+  'Mañana/Noche':'07:00-08:00 Traslado; 08:00-14:00 Turno; 21:00-22:00 Traslado; 22:00-24:00 Turno',
+  'Noche':'00:00-08:00 Turno; 08:00-14:00 Dormir; 21:00-22:00 Traslado; 22:00-24:00 Turno',
+  'Reposo':'00:00-08:00 Turno; 08:00-14:00 Dormir',
+  'Libre':''
+};
+let horarios = (()=>{ try{ return Object.assign({}, HORARIOS_BASE, JSON.parse(localStorage.getItem(CLAVE_HORARIOS))||{}); }catch(e){ return Object.assign({}, HORARIOS_BASE); } })();
+function guardarHorarios(){ localStorage.setItem(CLAVE_HORARIOS, JSON.stringify(horarios)); marcaLocal(); nubeGuardar(); }
+
+const DIA_INI = 7*60, DIA_FIN = 23*60; // horas despierto para buscar ventanas libres
+const RUTINAS_GYM = ['🔥 Abdomen','💪 Pecho + Tríceps','🔙 Espalda + Bíceps','🦵 Pierna','🎯 Hombro','🏃 Cardio'];
+const TAREAS_CLUB = ['📲 Comunicación con socios','📦 Gestión de pedidos','🚚 Entrega a repartidor','🛵 Reparto propio'];
+const TAREAS_DROP = ['🔎 Búsqueda de producto en Dropi','🖥️ Creación de landing page','📣 Lanzamiento en Meta Ads'];
+let fechaPanel = hoyStr();
+const abiertoSec = {gym:false, club:false, drop:false}; // mostrar todas las opciones aunque haya alguna marcada
+
+function aMin(h){ const [a,b]=(h||'0:0').split(':').map(Number); return a*60+(b||0); }
+function aHora(m){ return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'); }
+function bloquesTurno(turno){
+  return (horarios[turno]||'').split(';').map(s=>s.trim()).filter(Boolean).map(s=>{
+    const m = s.match(/^(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})\s*(.*)$/);
+    return m ? {ini:aMin(m[1]), fin:aMin(m[2]), txt:m[3]||'Turno'} : null;
+  }).filter(Boolean).sort((a,b)=>a.ini-b.ini);
+}
+// arma la línea del día: bloques ocupados + ventanas libres (solo dentro de las horas despierto)
+function lineaDelDia(turno){
+  const ocup = bloquesTurno(turno);
+  const out = []; let cur = DIA_INI;
+  ocup.forEach(b=>{
+    const ini = Math.max(b.ini, DIA_INI), fin = Math.min(b.fin, DIA_FIN);
+    if(fin<=ini) return;
+    if(ini>cur) out.push({ini:cur, fin:ini, libre:true});
+    out.push({ini, fin, txt:b.txt, libre:false, oIni:b.ini, oFin:b.fin});
+    cur = Math.max(cur, fin);
+  });
+  if(cur<DIA_FIN) out.push({ini:cur, fin:DIA_FIN, libre:true});
+  return out.filter(x=>!x.libre || x.fin-x.ini>=90); // menos de 1 h 30 no cuenta como libre
+}
+function durTxt(min){ const h=Math.floor(min/60), m=min%60; return h&&m? `${h} h ${m} min` : h? `${h} h` : `${m} min`; }
+
+function panelMover(n){
+  if(n===0){ fechaPanel = hoyStr(); }
+  else { const d = new Date(fechaPanel+'T00:00:00'); d.setDate(d.getDate()+n); fechaPanel = fmtFecha(d); }
+  renderHoy();
+}
+
+function renderHoy(){
+  const cont = document.getElementById('panelHoy'); if(!cont) return;
+  // si estás escribiendo una nota, no redibujar (para no perder lo que escribes)
+  if(document.activeElement && document.activeElement.id==='notaNueva' && document.activeElement.value) return;
+  const fs = fechaPanel;
+  const d = new Date(fs+'T00:00:00');
+  const dow = (d.getDay()+6)%7;
+  const esHoy = fs===hoyStr();
+  const turno = turnoDe(fs);
+  const todas = tareasDelDia(fs, dow);
+  const gymHoy = todas.filter(t=>t.rutinaGym);
+  const clubHoy = todas.filter(t=>t.rutinaClub);
+  const dropHoy = todas.filter(t=>t.rutinaDrop);
+  const lista = todas.filter(t=>t.rutinaGym || t.rutinaClub || t.rutinaDrop); // solo lo que marcas arriba
+  const diff = Math.round((d - new Date(hoyStr()+'T00:00:00'))/86400000);
+  const etq = esHoy ? 'Hoy' : diff===1 ? 'Mañana' : diff===-1 ? 'Ayer' : (diff>0?'En '+diff+' días':'Hace '+(-diff)+' días');
+
+  let h = `<div class="ph-top">
+      <div><div class="ph-etq">${etq} · ${DIAS[dow]}</div>
+        <div class="ph-fecha">${d.getDate()} ${MESES[d.getMonth()]}</div></div>
+      <div class="ph-nav">
+        <button class="ph-volver ph-plan" onclick="abrirPlan()" title="Planificar la semana">📅 Semana</button>
+        ${esHoy?'':'<button class="ph-volver" onclick="panelMover(0)">Hoy</button>'}
+        <button onclick="panelMover(-1)" title="Día anterior">◀</button>
+        <button onclick="panelMover(1)" title="Día siguiente">▶</button>
+      </div>
+    </div>
+    <div class="ph-turno-linea">
+      <button class="ph-turno ${TURNO_CLASE[turno]}" onclick="abrirModalTurno('${fs}')" title="Toca para cambiar el turno">${turno}${turnosOverride[fs]?' ✎':''}</button>
+      <span class="ph-sug">${SUGERENCIAS[turno]}</span>
+    </div>`;
+
+  // Ventanas del día: barra horizontal (07:00 a 23:00) + detalle con nombre y horario
+  const linea = lineaDelDia(turno);
+  const total = DIA_FIN - DIA_INI;
+  const tipoDe = b => b.libre ? 'libre' : /dorm|desc/i.test(b.txt) ? 'dormir' : /trasl|viaje/i.test(b.txt) ? 'trasl' : 'turno';
+  const NOMBRE_TIPO = {libre:'Libre', dormir:'Dormir', trasl:'Traslado', turno:'Trabajo'};
+  // un turno que sigue al día siguiente (22:00–24:00) muestra su hora real de salida
+  const dSig = new Date(d); dSig.setDate(dSig.getDate()+1);
+  const sigue = bloquesTurno(turnoDe(fmtFecha(dSig))).find(x=>x.ini===0 && !/dorm|desc|trasl/i.test(x.txt));
+  const horarioDe = (b, tipo)=>{
+    if(tipo==='turno' && b.oIni===0) return `hasta ${aHora(b.oFin)}`;                // viene de la noche anterior
+    if(tipo==='turno' && b.oFin===1440) return `${aHora(b.oIni)}–${sigue?aHora(sigue.fin):'00:00'}`;
+    return `${aHora(b.oIni!=null?b.oIni:b.ini)}–${aHora(b.oFin!=null?b.oFin:b.fin)}`;
+  };
+  // barra: el nombre y horario van adentro si cabe; lo que no cabe se lista abajo
+  const chicos = [];
+  h += `<div class="ph-barra-dia">`;
+  linea.forEach(b=>{
+    const tipo = tipoDe(b);
+    const w = (b.fin-b.ini)/total*100;
+    const cabe = w >= 22;
+    if(!cabe) chicos.push({b, tipo});
+    h += `<div class="pb-seg pb-${tipo}${tipo==='turno'?' '+TURNO_CLASE[turno]:''}" style="width:${w}%">${cabe?`<span class="pb-nom">${NOMBRE_TIPO[tipo]}</span><span class="pb-hor">${horarioDe(b,tipo)}</span>`:''}</div>`;
+  });
+  h += `</div><div class="ph-libres">`;
+  chicos.forEach(({b, tipo})=>{
+    h += `<span class="pl-item pl-${tipo}"><i class="pb-${tipo}${tipo==='turno'?' '+TURNO_CLASE[turno]:''}"></i>${NOMBRE_TIPO[tipo]} <b>${horarioDe(b,tipo)}</b></span>`;
+  });
+  h += `<button class="ph-edit-h" onclick="editarHorario('${turno}')" title="Editar horario de ${turno}">✎</button></div>`;
+
+  // Áreas: lo marcado queda como fila con casilla (sin repetirlo en otra lista)
+  h += seccionArea('gym',  '💪 Gym',          RUTINAS_GYM, gymHoy,  'toggleGym',  '',        fs);
+  h += seccionArea('club', '🌿 Club del Sur', TAREAS_CLUB, clubHoy, 'toggleClub', ' ph-club', fs);
+  h += seccionArea('drop', '🛒 Dropshipping', TAREAS_DROP, dropHoy, 'toggleDrop', ' ph-drop', fs);
+
+  // Notas: una lista, se van sumando
+  const lasNotas = notasDe(fs).slice().sort((a,b)=>(a.hora||'99:99').localeCompare(b.hora||'99:99'));
+  const notasHechas = lasNotas.filter(n=>n.hecha).length;
+  h += `<div class="ph-sec"><h3>📝 Notas del día <span class="ph-guardado">${lasNotas.length?notasHechas+'/'+lasNotas.length+' hechas':''}</span></h3>`;
+  lasNotas.forEach(n=>{
+    h += `<div class="ph-tarea cat-personal${n.hecha?' lista':''}${!n.hecha && fs<hoyStr()?' nohecha':''}">
+      <input type="checkbox" ${n.hecha?'checked':''} onchange="marcarNota('${n.id}')">
+      <span class="ph-tx ph-nota-tx" onclick="editarNota('${n.id}')" title="Toca para editar">${escapar(n.txt)}</span>${n.hora?`<span class="ph-hr">⏰ ${n.hora}</span>`:''}
+      <button class="ph-quitar" onclick="borrarNota('${n.id}')" title="Borrar nota">✕</button></div>`;
+  });
+  h += `<div class="ph-add">
+      <input type="text" id="notaNueva" placeholder="Escribe una nota y toca +" maxlength="300" onkeydown="if(event.key==='Enter')agregarNota()">
+      <button onclick="agregarNota()" title="Agregar nota">+</button>
+    </div></div>`;
+
+  cont.innerHTML = h;
+  renderResumenSemana();
+}
+
+// ===== RESUMEN DE LA SEMANA (por área) =====
+const AREAS_RES = [
+  {flag:'rutinaGym',  nombre:'💪 Gym',            color:'#a855f7'},
+  {flag:'rutinaClub', nombre:'🌿 Club del Sur',   color:'#22c55e'},
+  {flag:'rutinaDrop', nombre:'🛒 Dropshipping',   color:'#f97316'}
+];
+// músculos que no has trabajado esta semana (y hace cuánto fue la última vez)
+function alertaMusculos(lun, fin){
+  const hoy = hoyStr();
+  const desde = fmtFecha(lun), hasta = fmtFecha(fin);
+  const tope = hasta < hoy ? hasta : hoy; // no mirar el futuro
+  const faltan = [];
+  RUTINAS_GYM.filter(r=>!/cardio/i.test(r)).forEach(r=>{
+    const hechas = tareas.filter(t=>t.rutinaGym && t.texto===r && t.lista && t.fecha<=tope).map(t=>t.fecha).sort();
+    const ultima = hechas[hechas.length-1];
+    if(ultima && ultima>=desde) return; // ya lo hiciste esta semana
+    let cuando = 'sin registro';
+    if(ultima){
+      const dias = Math.round((new Date(tope+'T00:00:00') - new Date(ultima+'T00:00:00'))/86400000);
+      cuando = `hace ${dias} ${dias===1?'día':'días'}`;
+    }
+    faltan.push(`<span class="rs-falta">${r} <em>${cuando}</em></span>`);
+  });
+  if(!faltan.length) return `<div class="rs-ok">✔ Trabajaste todos los músculos esta semana</div>`;
+  return `<div class="rs-alerta"><div class="rs-alerta-t">⚠ Te falta esta semana:</div><div class="rs-chips">${faltan.join('')}</div></div>`;
+}
+
+function renderResumenSemana(){
+  const cont = document.getElementById('panelResumen'); if(!cont) return;
+  const lun = lunesDe(new Date(fechaPanel+'T00:00:00'));
+  const hoy = hoyStr();
+  const fin = new Date(lun); fin.setDate(fin.getDate()+6);
+  let h = `<div class="rs-head"><h3>📊 Resumen de la semana</h3><span>${lun.getDate()} ${MESES[lun.getMonth()]} – ${fin.getDate()} ${MESES[fin.getMonth()]}</span></div>`;
+  AREAS_RES.forEach(a=>{
+    let plan=0, hechas=0, falladas=0, diasHechos=0; const conteo={}; let puntos='';
+    for(let i=0;i<7;i++){
+      const d = new Date(lun); d.setDate(d.getDate()+i);
+      const fs = fmtFecha(d);
+      const ts = tareasDelDia(fs, i).filter(t=>t[a.flag]);
+      const ok = ts.filter(t=>estaLista(t,fs));
+      plan += ts.length; hechas += ok.length;
+      if(fs<hoy) falladas += ts.length-ok.length;
+      if(ok.length) diasHechos++;
+      ok.forEach(t=>{ conteo[t.texto]=(conteo[t.texto]||0)+1; });
+      // punto del día: lleno = hecho, borde = pendiente, rojo = no se hizo, gris = nada
+      let est = 'nada';
+      if(ok.length) est = 'ok'; else if(ts.length) est = fs<hoy ? 'mal' : 'pend';
+      puntos += `<span class="rs-dia ${est}${fs===hoy?' hoy':''}" style="--c:${a.color}" title="${DIAS[i]}">${DIAS_CORTO[i][0]}</span>`;
+    }
+    const pct = plan ? Math.round(hechas/plan*100) : 0;
+    const detalle = Object.entries(conteo).map(([k,v])=>`<span class="rs-chip">${escapar(k)}${v>1?' ×'+v:''}</span>`).join('');
+    h += `<div class="rs-area">
+      <div class="rs-fila"><b>${a.nombre}</b><span>${hechas}/${plan} hechas${a.flag==='rutinaGym'&&diasHechos?' · '+diasHechos+(diasHechos===1?' día':' días'):''}</span></div>
+      <div class="rs-dias">${puntos}</div>
+      <div class="rs-barra"><div style="width:${pct}%;background:${a.color}"></div></div>
+      ${detalle?`<div class="rs-chips">${detalle}</div>`:''}
+      ${falladas?`<div class="rs-mal">✖ ${falladas} ${falladas===1?'quedó':'quedaron'} sin hacer</div>`:''}
+      ${a.flag==='rutinaGym'?alertaMusculos(lun, fin):''}
+    </div>`;
+  });
+  cont.innerHTML = h;
+}
+// ===== fin resumen =====
+
+let _notaTimer = null;
+function seccionArea(key, titulo, opciones, marcadas, fn, clase, fs){
+  const pasado = fs<hoyStr();
+  const hechas = marcadas.filter(t=>estaLista(t,fs)).length;
+  const abierto = abiertoSec[key];
+  const mas = marcadas.length ? `<button class="ph-mas-t" onclick="abiertoSec.${key}=${!abierto};renderHoy()" title="${abierto?'Ocultar opciones':'Agregar otra'}">${abierto?'−':'＋'}</button>` : '';
+  let h = `<div class="ph-sec"><h3><span class="ph-tit">${titulo}${mas}</span><span class="ph-guardado">${marcadas.length?hechas+'/'+marcadas.length+' hechas':'Toca lo que te toca'}</span></h3>`;
+  // lo marcado: fila con casilla para decir si se hizo
+  marcadas = marcadas.slice().sort((a,b)=>(a.hora||'99:99').localeCompare(b.hora||'99:99'));
+  marcadas.forEach(t=>{
+    const done = estaLista(t, fs);
+    h += `<div class="ph-tarea cat-${t.cat}${done?' lista':''}${!done && pasado?' nohecha':''}">
+      <input type="checkbox" ${done?'checked':''} onchange="toggle('${t.id}','${fs}')">
+      <span class="ph-tx">${escapar(t.texto)}</span>${t.hora?`<span class="ph-hr">⏰ ${t.hora}</span>`:''}
+      <button class="ph-quitar" onclick="abiertoSec.${key}=false;${fn}('${t.texto}')" title="Quitar de este día">✕</button>
+    </div>`;
+  });
+  // opciones: todas si no hay nada marcado (o si tocaste +); si no, solo el botón +
+  const verTodas = !marcadas.length || abiertoSec[key];
+  if(verTodas){
+    h += `<div class="ph-gym${clase}${pasado?' pasado':''}">`;
+    opciones.forEach(r=>{
+      if(marcadas.some(t=>t.texto===r)) return;
+      h += `<button onclick="abiertoSec.${key}=false;${fn}('${r}')">${r}</button>`;
+    });
+    h += `</div>`;
+  }
+  return h + `</div>`;
+}
+
+// notas: lista por día (antes era un solo texto; se convierte solo)
+function notasDe(fs){
+  const v = notas[fs];
+  if(!v) return [];
+  if(typeof v==='string') return [{id:'n0', txt:v}];
+  return v;
+}
+function agregarNota(){
+  const inp = document.getElementById('notaNueva');
+  const txt = inp.value.trim(); if(!txt){ inp.focus(); return; }
+  const lista = notasDe(fechaPanel).slice();
+  lista.push({id:'n'+Date.now().toString(36), txt});
+  notas[fechaPanel] = lista;
+  guardarNotas();
+  inp.value=''; inp.blur(); renderHoy();
+  const nuevo = document.getElementById('notaNueva'); if(nuevo) nuevo.focus();
+}
+function marcarNota(id){
+  const lista = notasDe(fechaPanel).map(n=>Object.assign({}, n));
+  const n = lista.find(x=>x.id===id); if(!n) return;
+  n.hecha = !n.hecha;
+  notas[fechaPanel] = lista;
+  guardarNotas(); renderHoy();
+}
+function borrarNota(id){
+  const lista = notasDe(fechaPanel).filter(n=>n.id!==id);
+  if(lista.length) notas[fechaPanel] = lista; else delete notas[fechaPanel];
+  guardarNotas(); renderHoy();
+}
+function editarNota(id){
+  const lista = notasDe(fechaPanel).slice();
+  const n = lista.find(x=>x.id===id); if(!n) return;
+  const v = prompt('Editar nota:', n.txt);
+  if(v===null) return;
+  if(v.trim()) n.txt = v.trim(); else lista.splice(lista.indexOf(n),1);
+  if(lista.length) notas[fechaPanel] = lista; else delete notas[fechaPanel];
+  guardarNotas(); renderHoy();
+}
+
+
+function toggleDrop(tarea){
+  const fs = fechaPanel;
+  const i = tareas.findIndex(t=>t.rutinaDrop && t.fecha===fs && t.texto===tarea);
+  if(i>=0) tareas.splice(i,1);
+  else tareas.push({id:'d'+Date.now().toString(36), texto:tarea, hora:'', cat:'drop', repetir:'no', fecha:fs, lista:false, rutinaDrop:true});
+  guardar(); render();
+}
+
+function toggleClub(tarea){
+  const fs = fechaPanel;
+  const i = tareas.findIndex(t=>t.rutinaClub && t.fecha===fs && t.texto===tarea);
+  if(i>=0) tareas.splice(i,1);
+  else tareas.push({id:'c'+Date.now().toString(36), texto:tarea, hora:'', cat:'dispensario', repetir:'no', fecha:fs, lista:false, rutinaClub:true});
+  guardar(); render();
+}
+
+function toggleGym(rutina){
+  const fs = fechaPanel;
+  const i = tareas.findIndex(t=>t.rutinaGym && t.fecha===fs && t.texto===rutina);
+  if(i>=0) tareas.splice(i,1);
+  else tareas.push({id:'g'+Date.now().toString(36), texto:rutina, hora:'', cat:'ejercicio', repetir:'no', fecha:fs, lista:false, rutinaGym:true});
+  guardar(); render();
+}
+
+function agregarRapida(){
+  const inp = document.getElementById('phNueva');
+  const texto = inp.value.trim(); if(!texto){ inp.focus(); return; }
+  const hora = document.getElementById('phHora').value || '';
+  tareas.push({id:Date.now().toString(36), texto, hora, cat:'personal', repetir:'no', fecha:fechaPanel});
+  guardar(); render();
+  avisar('Agregado ✔');
+}
+
+function editarHorario(turno){
+  const v = prompt(`Horario del turno "${turno}".\nFormato: 07:00-15:00 Turno; 23:00-24:00 Turno\n(déjalo vacío si ese día no trabajas)`, horarios[turno]||'');
+  if(v===null) return;
+  horarios[turno] = v.trim();
+  guardarHorarios(); renderHoy();
+}
+// ===== PLANIFICAR SEMANA =====
+// nombres cortos para que quepan los botones de los 7 días
+const PLAN_GRUPOS = [
+  {flag:'rutinaGym',  cat:'ejercicio',   ico:'💪', clase:'',         opciones:RUTINAS_GYM, corto:['Abdomen','Pecho','Espalda','Pierna','Hombro','Cardio']},
+  {flag:'rutinaClub', cat:'dispensario', ico:'🌿', clase:' ph-club', opciones:TAREAS_CLUB, corto:['Socios','Pedidos','Repartidor','Reparto propio']},
+  {flag:'rutinaDrop', cat:'drop',        ico:'🛒', clase:' ph-drop', opciones:TAREAS_DROP, corto:['Dropi','Landing','Meta Ads']}
+];
+let lunesPlan = null;
+
+function abrirPlan(){
+  lunesPlan = lunesDe(new Date(fechaPanel+'T00:00:00'));
+  document.getElementById('vistaNormal').style.display = 'none';
+  document.getElementById('vistaPlan').style.display = 'block';
+  window.scrollTo({top:0});
+  renderPlan();
+}
+function cerrarPlan(){
+  document.getElementById('vistaPlan').style.display = 'none';
+  document.getElementById('vistaNormal').style.display = 'block';
+  render();
+  window.scrollTo({top:0});
+}
+function planSemana(n){ lunesPlan.setDate(lunesPlan.getDate()+n*7); renderPlan(); }
+
+function togglePlan(flag, texto, fs){
+  const g = PLAN_GRUPOS.find(x=>x.flag===flag);
+  const i = tareas.findIndex(t=>t[flag] && t.fecha===fs && t.texto===texto);
+  if(i>=0) tareas.splice(i,1);
+  else { const t = {id:'p'+Date.now().toString(36), texto, hora:'', cat:g.cat, repetir:'no', fecha:fs, lista:false}; t[flag]=true; tareas.push(t); }
+  guardar();
+  renderPlan();
+}
+
+function renderPlan(){
+  const cont = document.getElementById('vistaPlan'); if(!cont) return;
+  const hoy = hoyStr();
+  const fin = new Date(lunesPlan); fin.setDate(fin.getDate()+6);
+  const lunHoy = fmtFecha(lunesDe(new Date()));
+  const lunStr = fmtFecha(lunesPlan);
+  const cual = lunStr===lunHoy ? 'Esta semana' : lunStr>lunHoy ? (Math.round((lunesPlan - lunesDe(new Date()))/604800000)===1 ? 'Próxima semana' : 'Más adelante') : 'Semana pasada';
+  let h = `<div class="pl-head">
+      <button class="pl-volver" onclick="cerrarPlan()">← Listo</button>
+      <div class="pl-sem"><div class="pl-cual">${cual}</div><b>${lunesPlan.getDate()} ${MESES[lunesPlan.getMonth()]} – ${fin.getDate()} ${MESES[fin.getMonth()]}</b></div>
+      <div class="ph-nav"><button onclick="planSemana(-1)" title="Semana anterior">◀</button><button onclick="planSemana(1)" title="Semana siguiente">▶</button></div>
+    </div>
+    <p class="pl-ayuda">Toca lo que te toca cada día. Después lo marcas como hecho desde Hoy.</p>`;
+  for(let i=0;i<7;i++){
+    const d = new Date(lunesPlan); d.setDate(d.getDate()+i);
+    const fs = fmtFecha(d);
+    const turno = turnoDe(fs);
+    const libres = lineaDelDia(turno).filter(b=>b.libre).map(b=>`${aHora(b.ini)}–${aHora(b.fin)}`).join(' · ');
+    const delDia = tareasDelDia(fs, i);
+    h += `<div class="pl-dia${fs===hoy?' hoy':''}${fs<hoy?' pasado':''}">
+      <div class="pl-dia-top">
+        <span class="pl-fecha">${DIAS_CORTO[i]} <b>${d.getDate()}</b></span>
+        <span class="pl-turno ${TURNO_CLASE[turno]}">${turno}</span>
+        <span class="pl-libre">${libres?'🟢 '+libres:'Sin horas libres'}</span>
+      </div>`;
+    PLAN_GRUPOS.forEach(g=>{
+      h += `<div class="pl-fila"><span class="pl-ico">${g.ico}</span><div class="ph-gym pl-chips${g.clase}">`;
+      g.opciones.forEach((op, k)=>{
+        const t = delDia.find(x=>x[g.flag] && x.texto===op);
+        const ok = t && estaLista(t, fs);
+        h += `<button class="${t?'sel':''}${ok?' ok':''}" onclick="togglePlan('${g.flag}','${op}','${fs}')">${g.corto[k]}</button>`;
+      });
+      h += `</div></div>`;
+    });
+    h += `</div>`;
+  }
+  h += `<button class="btn-versemana" onclick="cerrarPlan()">← Listo, volver a Hoy</button>`;
+  cont.innerHTML = h;
+}
+// ===== fin planificar =====
+// ===== fin panel hoy =====
+
 pintarFrase();
 render();
 renderObjetivos();
 renderBandeja();
 nubeCargar(false);
-// en celular, partir mirando el día de hoy
-if(window.innerWidth<=900){
-  setTimeout(()=>{
-    const d = document.querySelector('.dia.hoy');
-    if(d) d.scrollIntoView({block:'start', behavior:'smooth'});
-  }, 250);
+// app instalable: guarda una copia para abrir sin internet (solo afecta a esta agenda)
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  navigator.serviceWorker.register('sw_mi_semana.js', {scope:'./mi_semana'}).catch(()=>{});
 }
 </script>
 </body>
